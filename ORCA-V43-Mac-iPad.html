@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101011"><title>ORCA — V43 Mac / iPad</title>
+<style>
+:root{color-scheme:light;--bg:#f7f7f8;--panel:#fff;--text:#19191b;--muted:#77777f;--line:#e6e6e9;--hover:#eeeeef;--glass:rgba(255,255,255,.78);--green:#34c759;--red:#ff3b30;--amber:#ff9500;--signal:var(--green);--shadow:0 12px 40px #00000012;--nav:58px}html[data-theme=dark]{color-scheme:dark;--bg:#101011;--panel:#18181a;--text:#f4f4f5;--muted:#929297;--line:#2c2c30;--hover:#27272b;--glass:rgba(24,24,26,.78);--green:#30d158;--red:#ff453a;--amber:#ff9f0a;--shadow:0 12px 40px #0006}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100dvh}body.offline{--signal:var(--red)}button,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #007aff;outline-offset:3px}button{border:0;background:none}svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;display:block}.navbar{position:fixed;z-index:30;top:0;left:0;right:0;height:var(--nav);display:grid;grid-template-columns:1fr minmax(150px,330px) 1fr;align-items:center;gap:16px;padding:0 24px;background:var(--glass);border-bottom:1px solid var(--line);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%)}.brand,.statusbar{display:flex;align-items:center;gap:12px}.brand{min-width:0}.brand strong{font-size:16px;font-weight:760;letter-spacing:1.8px}.brand small{font-size:10px;color:var(--muted);white-space:nowrap}.icon-button{width:32px;height:32px;display:grid;place-items:center;border-radius:7px;transition:background .15s;flex:none}.icon-button:hover,.icon-button[aria-expanded=true]{background:var(--hover)}.statusbar{justify-content:flex-end;gap:6px}.search{display:flex;gap:9px;align-items:center;width:100%;height:34px;padding:0 10px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 45%,transparent);border-radius:8px;color:var(--muted);text-align:left;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}.search span{flex:1}kbd{font:11px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 4px;white-space:nowrap}.status-item{position:relative;flex:none}.status-item .tip{position:absolute;top:calc(100% + 10px);right:-5px;width:218px;background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow);padding:13px;opacity:0;visibility:hidden;transform:translateY(-3px);transition:opacity .13s,transform .13s,visibility .13s;pointer-events:none}.status-item:hover .tip,.status-item:focus-within .tip{opacity:1;visibility:visible;transform:translateY(0)}.status-item.suppress .tip{opacity:0;visibility:hidden}.tip:before{content:"";position:absolute;top:-11px;left:0;right:0;height:11px}.tip-title{font-weight:650;margin-bottom:7px}.tip-state{font-size:12px;margin-bottom:7px}.tip p{margin:4px 0;color:var(--muted);font-size:11px;line-height:1.6}.tip-footer{border-top:1px solid var(--line);padding-top:8px;margin-top:8px;color:var(--muted);font-size:10px}.pulse{position:relative;width:9px;height:9px;border-radius:50%;background:var(--signal);flex:none;isolation:isolate;transition:background .18s}
+.pulse::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--signal);z-index:-1;will-change:transform,opacity;animation:airpodsPulse 1.65s linear infinite;pointer-events:none}
+@keyframes airpodsPulse{0%{transform:scale(.85);opacity:.48}35%{transform:scale(1.61);opacity:.31}70%{transform:scale(2.36);opacity:.14}100%{transform:scale(3);opacity:0}}
+.signal-label{color:var(--signal);font-weight:550}.clock{font-variant-numeric:tabular-nums;font-size:12px;font-weight:550;white-space:nowrap;padding:0 4px 0 8px}.separator{height:16px;width:1px;background:var(--line);margin:0 3px}.content{max-width:1120px;margin:auto;padding:calc(var(--nav) + 38px) 28px 40px}.eyebrow{font-size:10px;font-weight:650;letter-spacing:1.8px;color:var(--muted);text-transform:uppercase}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:9px 0 25px}h1{font-size:27px;letter-spacing:-1px;margin:0;font-weight:650}p{line-height:1.6}.heading p{margin:5px 0 0;color:var(--muted)}.surface{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.surface-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.surface-head strong{font-weight:600}.tabs{display:flex;gap:3px;border:1px solid var(--line);border-radius:7px;padding:3px}.tabs button{padding:5px 12px;font-size:11px;border-radius:4px;color:var(--muted)}.tabs button.active{background:var(--hover);color:var(--text);font-weight:600}.floor{padding:25px;display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.table{min-height:95px;border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:11px}.table strong{color:var(--text);font-size:16px;font-weight:600}.table:hover{background:var(--hover)}.table.ordered{background:color-mix(in srgb,var(--green) 8%,var(--panel));border-color:color-mix(in srgb,var(--green) 36%,var(--line))}.table.ordered span{color:var(--green)}.table.printed{background:color-mix(in srgb,var(--amber) 7%,var(--panel));border-color:color-mix(in srgb,var(--amber) 32%,var(--line))}.table.printed span{color:var(--amber)}.table{transition:background .18s,border-color .18s}.table.ordered:hover{background:color-mix(in srgb,var(--green) 13%,var(--panel))}.table.printed:hover{background:color-mix(in srgb,var(--amber) 12%,var(--panel))}.demo{margin-top:24px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}.demo p{margin:4px 0 0;color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{border:1px solid var(--line);padding:8px 12px;border-radius:7px;background:var(--panel);font-size:12px;white-space:nowrap}.btn:hover{background:var(--hover)}.btn.primary{background:var(--text);color:var(--panel);border-color:var(--text)}.switch{height:26px;width:46px;border-radius:20px;background:#b8b8bd;padding:3px;display:flex;align-items:center;transition:background .2s;flex:none}.switch:after{content:"";height:20px;width:20px;border-radius:50%;background:white;box-shadow:0 1px 3px #0003;transition:transform .2s}.switch[aria-checked=true]{background:var(--green)}.switch[aria-checked=true]:after{transform:translateX(20px)}.overlay{position:fixed;inset:var(--nav) 0 0;background:#0003;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);z-index:20;opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}.overlay.open{opacity:1;visibility:visible}.drawer{position:fixed;z-index:25;right:0;top:var(--nav);bottom:0;width:min(400px,100%);background:var(--panel);border-left:1px solid var(--line);transform:translateX(102%);visibility:hidden;transition:transform .23s cubic-bezier(.2,.75,.25,1),visibility .23s;overflow:auto}.drawer.open{transform:translateX(0);visibility:visible}.drawer-head{padding:20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.drawer-head h2{font-size:19px;margin:0;letter-spacing:-.5px}.drawer-body{padding:20px}.drawer-status{display:flex;align-items:center;gap:14px;padding:16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;margin-bottom:22px}.drawer-status .pulse{margin:6px}.drawer-status strong{display:block;font-size:14px}.drawer-status small{display:block;color:var(--muted);margin-top:4px}.setting-row{padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}.setting-row span:last-child{color:var(--muted);text-align:right}.setting-row small{display:block;color:var(--muted);margin-top:4px}.note{font-size:11px;color:var(--muted);margin-top:20px}.side{position:fixed;top:var(--nav);left:0;bottom:0;width:215px;z-index:25;background:var(--glass);backdrop-filter:blur(24px);border-right:1px solid var(--line);padding:14px;transform:translateX(-102%);visibility:hidden;transition:.2s}.side.open{transform:translateX(0);visibility:visible}.side button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:11px;border-radius:6px}.side button:hover{background:var(--hover)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:740px){.navbar{grid-template-columns:auto 1fr auto;padding:0 10px;gap:8px}.brand{gap:4px}.brand small,.search kbd,.clock,.separator{display:none}.statusbar{gap:1px}.icon-button{width:28px}.search{padding:0 7px}.search span{font-size:11px}.brand strong{font-size:13px}.status-item .tip{right:-25px}.floor{grid-template-columns:repeat(3,1fr);padding:14px;gap:8px}.content{padding:calc(var(--nav) + 24px) 15px 25px}.demo{align-items:flex-start;flex-direction:column}.heading{align-items:flex-start}.heading p{font-size:12px}}@media(max-width:420px){.navbar{gap:5px}.brand strong{letter-spacing:.5px}.search span{display:none}.search{justify-content:center}.statusbar{gap:0}.status-item .tip{display:none}.floor{grid-template-columns:repeat(2,1fr)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+.status-item .icon-button{position:relative}.server-alert{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--amber);top:5px;right:4px;box-shadow:0 0 0 2px var(--panel)}.sync-wait{color:var(--amber)!important}.state-legend{display:flex;gap:16px;align-items:center;color:var(--muted);font-size:11px;flex-wrap:wrap}.legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:var(--muted)}.legend-dot.ordered{background:var(--green)}.legend-dot.printed{background:var(--amber)}.floor-footer{padding:0 25px 17px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.floor-hint{color:var(--muted);font-size:11px}.sync-section{margin-top:24px}.setting-row .btn:disabled{opacity:.45;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+/* Command Search: original motion, with independent frosted glass layers. */
+.command-overlay{position:fixed;inset:0;z-index:9999;display:flex;justify-content:center;align-items:flex-start;padding:var(--command-top) 18px 20px;visibility:hidden;pointer-events:none;transition:visibility 0s linear 200ms;--command-top:clamp(75px,27dvh,270px);--palette-bg:rgba(255,255,255,.78);--palette-line:rgba(0,0,0,.09);--selection:rgba(0,0,0,.055);--command-muted:#6d6d6d}
+.command-overlay::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.26);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);pointer-events:none;visibility:hidden;transition:none}
+.command-overlay.open::before{visibility:visible}
+.command-overlay.open{visibility:visible;pointer-events:auto;transition:visibility 0s linear 0s}
+[data-theme=dark] .command-overlay{--palette-bg:rgba(28,28,28,.75);--palette-line:rgba(255,255,255,.12);--selection:rgba(255,255,255,.09);--command-muted:#aaa}
+[data-theme=dark] .command-overlay::before{background:rgba(0,0,0,.34)}
+.command-palette{position:relative;width:min(614px,100%);background:var(--palette-bg);border:1px solid var(--palette-line);border-radius:15px;box-shadow:0 22px 52px -12px rgba(0,0,0,.22),0 4px 18px rgba(0,0,0,.035),inset 0 1px 0 rgba(255,255,255,.24);-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);overflow:hidden;opacity:0;transform:translateY(8px) scale(.985);transform-origin:top center;transition:transform 200ms cubic-bezier(.2,.75,.3,1),opacity 180ms ease;max-height:calc(100dvh - var(--command-top) - 20px);display:flex;flex-direction:column}
+[data-theme=dark] .command-palette{box-shadow:0 22px 52px -12px rgba(0,0,0,.7),0 4px 18px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.07)}
+.open .command-palette{opacity:1;transform:translateY(0) scale(1)}
+.command-head{height:57px;display:flex;align-items:center;gap:13px;padding:0 18px;border-bottom:1px solid var(--palette-line);flex-shrink:0;color:var(--command-muted)}
+.command-head input{min-width:0;flex:1;border:0;outline:0;background:transparent;font-size:14px;color:var(--fg);height:100%;padding:0;user-select:text;cursor:text}.command-head input:focus-visible{outline:none}.command-head input::placeholder{color:var(--command-muted)}
+.command-close{display:grid;place-items:center;width:28px;height:28px;padding:0;color:var(--command-muted);border-radius:5px}.command-close:hover{background:var(--selection);color:var(--fg)}.command-close svg{width:15px;height:15px}
+.command-palette kbd{font:11px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--command-muted);border:1px solid var(--palette-line);background:var(--selection);border-radius:5px;padding:3px 6px;white-space:nowrap}
+.command-body{overflow:hidden;flex:none;transition:height 190ms cubic-bezier(.22,.75,.25,1)}
+.command-empty{height:122px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;color:var(--command-muted);font-size:13px}.command-empty svg{width:25px;height:25px;opacity:.65;stroke-width:1.3}
+.command-results{padding:7px;overflow-y:auto;overscroll-behavior:contain;max-height:min(350px,max(38px,calc(100dvh - var(--command-top) - 125px)))}
+.command-result{width:100%;display:flex;align-items:center;gap:11px;padding:11px 10px;border-radius:7px;text-align:left;color:var(--fg);min-height:43px}.command-result svg{color:var(--command-muted)}.command-result.selected{background:var(--selection);color:var(--fg)}.command-result .meta{margin-left:auto;color:var(--command-muted);font-size:11px}.command-result .enter{visibility:hidden}.command-result.selected .enter{visibility:visible}.command-no-results{padding:30px;text-align:center;color:var(--command-muted)}
+.command-foot{padding:9px 16px;border-top:1px solid var(--palette-line);display:flex;gap:14px;align-items:center;color:var(--command-muted);font-size:11px;flex-shrink:0}.command-foot span{display:flex;align-items:center;gap:5px}.command-foot .local{margin-left:auto}
+@media(max-width:650px){.command-overlay{--command-top:15dvh}.command-head{gap:9px;padding:0 12px}.command-foot{gap:8px;padding-inline:10px}.command-foot .local{display:none}}
+@media(max-height:420px){.command-overlay{--command-top:8px}.command-empty{height:70px}.command-head{height:48px}}
+@media(prefers-reduced-motion:reduce){.command-overlay,.command-palette,.command-body{transition:none!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.command-palette{background:var(--bg)}}
+
+
+/* Use the existing POS theme tokens. */
+.command-overlay{--fg:var(--text);--command-top:clamp(75px,27dvh,270px)}
+@media(max-width:650px){.command-overlay{--command-top:15dvh}}
+@media(max-height:420px){.command-overlay{--command-top:8px}}
+.command-palette{min-height:0}.command-head .search-icon{display:flex}.command-head input{outline:none}.command-overlay .command-foot[hidden],.command-overlay [hidden]{display:none!important}
+
+/* ORCA keyboard design system — shared across navigation and command search. */
+kbd, .command-palette kbd {
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+  min-width:22px; height:21px; padding:0 6px; border:1px solid var(--line);
+  border-radius:5px; background:transparent; color:var(--muted);
+  font:500 11px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing:.015em; white-space:nowrap; box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 30%,transparent);
+  font-variant-numeric:tabular-nums;
+}
+.command-palette kbd {color:var(--command-muted);border-color:var(--palette-line)}
+.search kbd {margin-left:auto}
+@media(max-width:740px){.search kbd{display:none}}
+
+/* Unified escape control and preview keyboard profiles. */
+.command-close{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:auto;height:25px;padding:0 7px;border:1px solid var(--palette-line);border-radius:5px;color:var(--command-muted);font-size:11px;font-weight:500;white-space:nowrap;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--palette-line) 30%,transparent)}
+.command-close svg{width:12px;height:12px}.command-close:hover{background:var(--selection);color:var(--fg)}
+.command-empty .modifier-symbol{display:grid;place-items:center;height:30px;min-width:30px;color:var(--command-muted);opacity:.75;font-size:29px;line-height:1;font-weight:400;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI Symbol",sans-serif}
+.command-empty .modifier-symbol.windows{font-size:13px;font-weight:550;border:1px solid var(--palette-line);border-radius:6px;padding:0 9px;letter-spacing:.02em}
+.keyboard-preview{margin-top:12px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.keyboard-preview p{margin:4px 0 0;color:var(--muted);font-size:12px}.profile-switch{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--line);border-radius:7px;padding:3px}.profile-switch button{padding:6px 10px;font-size:11px;border-radius:4px;color:var(--muted);white-space:nowrap}.profile-switch button[aria-pressed=true]{background:var(--hover);color:var(--text);font-weight:600}.profile-switch button:hover{color:var(--text)}
+
+/* ORCA button system — shadcn-inspired, no external runtime. */
+:root{--button-primary:var(--text);--button-primary-fg:var(--panel);--button-secondary:#ededf0;--button-secondary-hover:#e2e2e6;--button-danger:var(--red);--button-danger-fg:color-mix(in srgb,var(--red) 73%,#550000);--button-radius:8px;--button-ring:#007aff}
+html[data-theme=dark]{--button-secondary:#28282c;--button-secondary-hover:#333338;--button-danger-fg:var(--red)}
+.btn{--button-height:32px;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:var(--button-height);padding:0 12px;border:1px solid transparent;border-radius:var(--button-radius);font-size:12px;font-weight:550;line-height:1;white-space:nowrap;user-select:none;background:transparent;box-shadow:none;transition:background-color .15s ease,border-color .15s ease,color .15s ease,opacity .15s ease}
+.btn svg{width:15px;height:15px;flex:none;pointer-events:none}
+.btn[data-size=xs]{--button-height:26px;padding:0 8px;font-size:11px}.btn[data-size=sm]{--button-height:32px}.btn[data-size=md]{--button-height:36px;padding:0 14px;font-size:13px}.btn[data-size=lg]{--button-height:40px;padding:0 16px;font-size:14px}.btn[data-size=xl]{--button-height:44px;padding:0 20px;font-size:15px}
+.btn[data-size^=icon-]{width:var(--button-height);padding:0}.btn[data-size=icon-xs]{--button-height:26px}.btn[data-size=icon-sm]{--button-height:32px}.btn[data-size=icon-md]{--button-height:36px}.btn[data-size=icon-lg]{--button-height:40px}.btn[data-size=icon-xl]{--button-height:44px}
+.btn.primary,.btn[data-variant=default]{background:var(--button-primary);color:var(--button-primary-fg);border-color:transparent}.btn.primary:hover,.btn[data-variant=default]:hover{background:color-mix(in srgb,var(--button-primary) 86%,var(--panel))}
+.btn:not([data-variant]):not(.primary),.btn[data-variant=outline]{background:transparent;border-color:var(--line);color:var(--text)}.btn:not([data-variant]):not(.primary):hover,.btn[data-variant=outline]:hover{background:var(--hover)}
+.btn[data-variant=secondary]{background:var(--button-secondary);color:var(--text)}.btn[data-variant=secondary]:hover{background:var(--button-secondary-hover)}
+.btn[data-variant=ghost]{background:transparent;color:var(--text)}.btn[data-variant=ghost]:hover{background:var(--hover)}
+.btn[data-variant=destructive]{background:color-mix(in srgb,var(--button-danger) 10%,transparent);color:var(--button-danger-fg);border-color:transparent}.btn[data-variant=destructive]:hover{background:color-mix(in srgb,var(--button-danger) 19%,transparent)}.btn[data-variant=destructive]:active{background:color-mix(in srgb,var(--button-danger) 26%,transparent)}
+.btn[data-variant=link]{background:transparent;color:var(--text);padding-inline:4px}.btn[data-variant=link]:hover{text-decoration:underline;text-underline-offset:4px;background:transparent}
+.btn:disabled,.icon-button:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}.btn:focus-visible,.icon-button:focus-visible{outline:2px solid var(--button-ring);outline-offset:2px}
+.icon-button,.side button,.tabs button,.profile-switch button{transition:background-color .15s ease,color .15s ease}.icon-button{border-radius:var(--button-radius)}
+.button-library{margin-top:12px}.button-library summary{padding:15px 20px;cursor:pointer;font-weight:600;list-style-position:inside}.button-library[open] summary{border-bottom:1px solid var(--line)}.button-library-body{padding:18px 20px;display:flex;flex-direction:column;gap:16px}.button-library-body p{margin:0;color:var(--muted);font-size:12px}.button-samples{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.button-samples .btn{font-size:13px}.button-sample-feedback{min-height:19px}.button-library-body .eyebrow{letter-spacing:1px}
+.reset-dialog{width:min(420px,calc(100% - 32px));border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--panel);color:var(--text);box-shadow:var(--shadow)}.reset-dialog::backdrop{background:#0006;backdrop-filter:blur(5px)}.reset-dialog h2{font-size:18px;margin:0 0 8px;letter-spacing:-.4px}.reset-dialog p{margin:0;color:var(--muted);font-size:13px}.reset-dialog .actions{justify-content:flex-end;margin-top:22px}
+@media(prefers-reduced-motion:reduce){.btn,.icon-button,.side button,.tabs button,.profile-switch button{transition:none!important}}
+
+/* Documented button interactions — vanilla implementation */
+.btn{--button-height:32px;gap:6px;padding-inline:10px;font-size:14px;font-weight:500;line-height:1.25;position:relative;outline:none;background-clip:padding-box;transition:background-color 150ms,border-color 150ms,color 150ms,box-shadow 150ms,translate 100ms;box-shadow:none}
+.btn[data-size=xs]{--button-height:24px;padding-inline:8px;font-size:12px;border-radius:6px}.btn[data-size=sm]{--button-height:28px;padding-inline:10px;font-size:13px}.btn[data-size=md]{--button-height:32px;padding-inline:12px;font-size:14px}.btn[data-size=lg]{--button-height:36px;padding-inline:14px;font-size:14px}.btn[data-size=xl]{--button-height:40px;padding-inline:16px;font-size:14px}
+.btn[data-size^=icon-]{width:var(--button-height);padding:0}.btn[data-size=icon-xs]{--button-height:24px;border-radius:6px}.btn[data-size=icon-sm]{--button-height:28px}.btn[data-size=icon-md]{--button-height:32px}.btn[data-size=icon-lg]{--button-height:36px}.btn[data-size=icon-xl]{--button-height:40px}
+.btn svg{width:16px;height:16px}.btn[data-size=xs] svg,.btn[data-size=icon-xs] svg{width:12px;height:12px}.btn:has([data-icon=inline-start]){padding-inline-start:8px}.btn:has([data-icon=inline-end]){padding-inline-end:8px}
+.btn:active:not(:disabled):not([aria-disabled=true]):not([aria-haspopup]){translate:0 1px}.btn:focus-visible{outline:none;border-color:var(--button-ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--button-ring) 30%,transparent)}
+.btn[data-variant=destructive]{color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)}.btn[data-variant=destructive]:hover{background:color-mix(in srgb,var(--red) 20%,transparent)}.btn[data-variant=destructive]:focus-visible{border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 25%,transparent)}
+.btn[data-variant=link]{padding-inline:0;text-decoration:none}.btn[data-variant=link]:hover{text-decoration:underline;text-underline-offset:4px}.btn[data-pill]{border-radius:999px}.btn[aria-disabled=true],.btn:disabled{opacity:.5;cursor:default;pointer-events:none;translate:none}.btn[aria-busy=true] .loading-label{visibility:hidden}.btn[aria-busy=true] .button-spinner.center{display:block}.button-spinner{width:15px;height:15px;border:1.7px solid currentColor;border-right-color:transparent;border-radius:50%;animation:buttonSpin .7s linear infinite;flex:none}.button-spinner.center{display:none;position:absolute;left:50%;top:50%;margin:-7.5px 0 0 -7.5px}@keyframes buttonSpin{to{transform:rotate(360deg)}}
+.button-library-body{gap:12px}.button-demo{border:1px solid var(--line);border-radius:9px;overflow:hidden}.button-demo h3{font-size:12px;font-weight:550;margin:0;padding:10px 12px;border-bottom:1px solid var(--line)}.button-stage{min-height:112px;padding:22px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:var(--panel)}.button-stage .btn{flex:none}.button-samples .btn{font-size:inherit}.button-stage a.btn{text-decoration:none}.button-stage a.btn:hover{text-decoration:none}.button-pair{display:flex;align-items:center;gap:5px}.button-demo p{padding:8px 12px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.btn{transition:none!important}.button-spinner{animation:none}}
+
+/* ORCA production controls — shared button variants, with specialised POS widgets. */
+:root{--control-duration:150ms;--control-ring:var(--button-ring)}
+.btn.icon-button{flex:none;display:grid;place-items:center;padding:0}
+.btn.icon-button[aria-expanded=true]{background:var(--hover)}
+.tabs .btn,.profile-switch .btn{height:28px;padding:0 10px;border-radius:5px;font-size:12px;color:var(--muted);box-shadow:none}
+.tabs .btn:hover,.profile-switch .btn:hover{color:var(--text);background:var(--hover)}
+.tabs .btn[aria-pressed=true],.profile-switch .btn[aria-pressed=true]{background:var(--button-secondary);color:var(--text);font-weight:600}
+.tabs .btn[aria-pressed=true]:hover,.profile-switch .btn[aria-pressed=true]:hover{background:var(--button-secondary-hover)}
+.side .btn{display:flex;justify-content:flex-start;gap:10px;padding:0 11px;height:36px;border-radius:var(--button-radius);font-size:13px}
+.side .btn svg{width:16px;height:16px}
+/* Preserve the original command search visuals and the distinct table states. */
+.table,.search,.command-close,.command-result{transition:background-color var(--control-duration) ease,border-color var(--control-duration) ease,color var(--control-duration) ease,box-shadow var(--control-duration) ease,translate 100ms ease}
+.search:hover{background:color-mix(in srgb,var(--panel) 80%,var(--hover));border-color:color-mix(in srgb,var(--line) 75%,var(--muted))}
+.command-close:hover{background:var(--selection);color:var(--fg)}
+.table:active,.command-close:active,.command-result:active{translate:0 1px}
+.table:focus-visible,.search:focus-visible,.command-close:focus-visible,.command-result:focus-visible,.switch:focus-visible,.tabs .btn:focus-visible,.profile-switch .btn:focus-visible{outline:none;border-color:var(--control-ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--control-ring) 30%,transparent)}
+.switch:focus-visible{outline:2px solid var(--control-ring);outline-offset:2px}
+.switch:active:after{width:22px}.switch[aria-checked=true]:active:after{transform:translateX(18px)}
+@media(max-width:740px){.btn.icon-button{width:28px;height:28px}.profile-switch .btn{padding:0 8px}}
+@media(prefers-reduced-motion:reduce){.btn,.table,.search,.command-close,.command-result,.switch,.switch:after{transition:none!important}.btn:active,.table:active,.command-close:active,.command-result:active{translate:none!important}}
+
+
+/* Consistent button corners — based on v12 Reset demo (8px). */
+.tabs,.profile-switch{border-radius:calc(var(--button-radius) + 4px)}
+.tabs .btn,.profile-switch .btn,.command-result{border-radius:var(--button-radius)}
+
+
+/* ORCA v16 — consistent search spacing and corner geometry. */
+:root{--search-radius:12px;--command-radius:16px;--search-inset:8px;--command-inset:16px}
+.search{height:39px;padding:var(--search-inset);gap:8px;border-radius:var(--search-radius)}
+.search svg{flex:none}
+.search span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.command-palette{border-radius:var(--command-radius)}
+.command-head{height:auto;min-height:58px;padding:var(--command-inset);gap:12px}
+.command-head input{height:25px;line-height:25px}
+.command-head .search-icon,.command-close{flex:none}
+@media(max-width:650px){.command-head{gap:9px;--command-inset:12px;min-height:50px}}
+@media(max-height:420px){.command-head{--command-inset:12px;min-height:50px}}
+
+
+/* ORCA v17 — keyboard glyphs and shared keycap design tokens. */
+:root{--keycap-height:22px;--keycap-min-width:22px;--keycap-radius:5px;--keycap-padding:6px;--keycap-gap:4px;--keycap-font:12px;--keycap-duration:150ms}
+kbd,.command-palette kbd,.command-close{display:inline-flex;align-items:center;justify-content:center;gap:var(--keycap-gap);min-width:var(--keycap-min-width);height:var(--keycap-height);padding:0 var(--keycap-padding);border:1px solid var(--line);border-radius:var(--keycap-radius);background:transparent;color:var(--muted);font:500 var(--keycap-font)/1 -apple-system,BlinkMacSystemFont,"Segoe UI","Segoe UI Symbol",sans-serif;letter-spacing:0;white-space:nowrap;box-shadow:none;vertical-align:middle;flex:none;transition:background-color var(--keycap-duration),border-color var(--keycap-duration),color var(--keycap-duration)}
+.command-palette kbd,.command-close{border-color:var(--palette-line);color:var(--command-muted)}
+.command-close{height:25px;gap:6px;padding-inline:7px}.command-close svg{width:14px;height:14px;stroke-width:1.8;flex:none}.command-close:hover{background:var(--selection);color:var(--fg)}
+.command-foot{gap:14px}.command-foot .key-hint{gap:5px}.command-foot .key-pair{gap:var(--keycap-gap)}.command-result .enter{min-width:25px}.command-result .enter[data-platform=win]{min-width:40px}
+.keycap-reference{margin-top:12px;scroll-margin-top:calc(var(--nav) + 16px)}.keycap-reference summary{padding:15px 20px;cursor:pointer;font-weight:600}.keycap-reference[open] summary{border-bottom:1px solid var(--line)}.keycap-reference-body{padding:16px 20px;display:grid;gap:14px}.keycap-reference-body p{margin:0;color:var(--muted);font-size:12px}.keycap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:8px}.keycap-sample{display:flex;align-items:center;gap:8px;text-align:left;min-height:43px;border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--text);font-size:12px}.keycap-sample:hover{background:var(--hover)}.keycap-sample kbd{min-width:32px}.keycap-sample span{min-width:0}.keycap-combos{display:flex;flex-wrap:wrap;gap:12px 20px}.keycap-combos>span{display:inline-flex;gap:6px;align-items:center;color:var(--muted);font-size:12px}.keycap-copy-status{min-height:19px}.keycap-reference a{color:var(--muted);text-underline-offset:3px}.keycap-reference a:hover{color:var(--text)}
+@media(max-width:740px){.search kbd{display:none}}@media(max-width:650px){.command-foot{gap:8px}.keycap-reference-body{padding:14px}.keycap-grid{grid-template-columns:repeat(auto-fit,minmax(114px,1fr))}}@media(max-width:360px){.command-foot{gap:5px}.command-foot .key-hint{gap:3px}.command-foot kbd{padding-inline:4px;min-width:20px}.command-foot{font-size:10px}}@media(prefers-reduced-motion:reduce){kbd,.command-palette kbd,.command-close{transition:none!important}}
+
+/* v20 — inline order entry; uses existing theme, buttons and keycaps. */
+[hidden]{display:none!important}.order-view{margin-top:0}.order-header{gap:12px;flex-wrap:wrap}.order-header .order-heading{display:flex;align-items:center;gap:12px}.order-header small{display:block;color:var(--muted);margin-top:4px}.order-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:370px}.product-pane,.basket-pane{padding:20px;min-width:0}.basket-pane{border-left:1px solid var(--line);display:flex;flex-direction:column}.product-search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:var(--search-radius);padding:8px;height:44px;color:var(--muted)}.product-search:focus-within{border-color:var(--muted)}.product-search input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:14px}.product-search input:focus-visible{outline:none}.product-search svg{flex:none}.product-results{margin-top:12px;height:300px;overflow:auto}.product-row{width:100%;display:flex;align-items:center;text-align:left;gap:10px;padding:10px;border-radius:var(--button-radius);min-height:52px}.product-row.selected,.product-row:hover{background:var(--hover)}.product-row .product-name{flex:1;min-width:0}.product-row strong,.basket-line strong{display:block;font-size:13px;font-weight:550;overflow-wrap:anywhere}.product-row small,.basket-line small{display:block;color:var(--muted);margin-top:4px;font-size:11px}.product-row .price{white-space:nowrap;font-size:12px}.product-row .enter{visibility:hidden}.product-row.selected .enter{visibility:visible}.product-hints{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px;align-items:center;margin-top:12px}.product-hints span{display:flex;align-items:center;gap:4px}.order-message{min-height:20px;font-size:12px;color:var(--muted);margin:10px 0 0}.basket-lines{flex:1;min-height:130px}.basket-line{display:flex;align-items:center;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}.basket-line .line-info{flex:1;min-width:0}.basket-line .line-amount{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12px}.quantity{display:flex;align-items:center;gap:4px}.quantity button{width:24px;padding:0}.basket-total{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px 0}.basket-total strong{font-size:21px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}.basket-actions{display:flex;gap:8px;flex-wrap:wrap}.basket-actions .btn{flex:1}.empty-order{padding:28px 8px;text-align:center;color:var(--muted);font-size:12px}.order-demo-label{font-size:11px;color:var(--muted);margin-top:12px}.command-foot.has-products{flex-wrap:wrap;gap:8px 12px}.command-foot.has-products .local{display:none}.command-result .product-code{font-size:11px;color:var(--command-muted);margin-left:2px}.command-result .result-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.command-result .meta{white-space:nowrap}.command-result .add-key{display:none}.command-result.selected .add-key{display:none}.command-result.selected .product-enter{visibility:visible}.global-notice{position:fixed;bottom:20px;right:20px;z-index:10001;max-width:calc(100% - 40px);background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:12px 16px;font-size:12px}.order-open .heading p{margin-top:5px}.order-open #overview,.order-open .demo,.order-open .keyboard-preview,.order-open .keycap-reference,.order-open .button-library{display:none}.product-detail-data{display:grid;gap:8px;padding:14px 0}.product-detail-data div{display:flex;justify-content:space-between;gap:12px}.product-detail-data span:first-child{color:var(--muted)}@media(max-width:720px){.order-layout{grid-template-columns:1fr}.basket-pane{border-left:0;border-top:1px solid var(--line)}.product-pane,.basket-pane{padding:14px}.product-results{height:220px}.command-result .product-code{display:none}.command-result .meta{font-size:10px}}
+/* v22 — product sheet uses the same visual tokens as the command palette. */
+#product-detail{--pd-glass:rgba(255,255,255,.78);--pd-border:rgba(0,0,0,.09);--pd-selection:rgba(0,0,0,.055);--pd-image:rgba(0,0,0,.085);--pd-shadow:0 22px 52px -12px rgba(0,0,0,.22),0 4px 18px rgba(0,0,0,.035),inset 0 1px 0 rgba(255,255,255,.24);--ease:cubic-bezier(.2,.75,.3,1);position:fixed;inset:0;margin:auto;width:min(393px,calc(100% - 32px));max-width:100%;max-height:calc(100dvh - 48px);padding:0;border:1px solid var(--pd-border);border-radius:var(--command-radius);background:var(--pd-glass);color:var(--text);box-shadow:var(--pd-shadow);backdrop-filter:blur(28px) saturate(160%);-webkit-backdrop-filter:blur(28px) saturate(160%);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;outline:none}
+html[data-theme=dark] #product-detail{--pd-glass:rgba(28,28,28,.75);--pd-border:rgba(255,255,255,.12);--pd-selection:rgba(255,255,255,.09);--pd-image:rgba(255,255,255,.075);--pd-shadow:0 22px 52px -12px rgba(0,0,0,.7),0 4px 18px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.07)}
+#product-detail::backdrop{background:rgba(255,255,255,.26);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+html[data-theme=dark] #product-detail::backdrop{background:rgba(0,0,0,.34)}
+#product-detail[open]{animation:orcaProductAppear 200ms var(--ease)}
+@keyframes orcaProductAppear{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+#product-detail .product{padding:16px;max-width:393px;margin:auto}
+#product-detail .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+#product-detail .code{display:inline-flex;align-items:center;border:1px solid var(--pd-border);border-radius:var(--button-radius);padding:4px 10px;min-height:28px;font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:.02em;font-weight:500}
+#product-detail .close{display:inline-flex;align-items:center;gap:6px;--palette-line:var(--pd-border);--selection:var(--pd-selection);--command-muted:var(--muted);--fg:var(--text)}
+#product-detail .close:focus:not(:focus-visible){outline:none;box-shadow:none}
+#product-detail .name{font-size:25px;letter-spacing:-.95px;line-height:1.12;font-weight:650;margin:0 0 12px;overflow-wrap:anywhere}
+#product-detail .image-zone{width:100%;aspect-ratio:361/450;background:var(--pd-image);border:1px solid var(--pd-border);border-radius:var(--button-radius);position:relative;display:grid;place-items:center;overflow:hidden}
+#product-detail .load{width:100%;height:100%;padding:0;border:0;background:transparent;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;color:var(--muted);transition:background .15s,color .15s}
+#product-detail .load:hover{background:var(--pd-selection);color:var(--text)}
+#product-detail .load:focus-visible{outline-offset:-3px}
+#product-detail .load:disabled{cursor:wait}
+#product-detail .cloud-wrap{position:relative;display:grid;place-items:center;width:25px;height:25px}
+#product-detail .cloud-wrap .cloud{width:25px;height:25px;object-fit:contain;opacity:0;filter:grayscale(1);mix-blend-mode:multiply}
+#product-detail .cloud-wrap .cloud.ready{opacity:1}
+html[data-theme=dark] #product-detail .cloud-wrap .cloud{filter:grayscale(1) invert(1);mix-blend-mode:screen}
+#product-detail .load-label{font-size:12px}
+#product-detail .image-zone .product-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#product-detail .hide-image{position:absolute;right:10px;top:10px;z-index:2;background:var(--panel)}
+#product-detail .alternatives{margin:12px 0 24px}
+#product-detail .alternatives p{font-size:13px;margin:0 0 7px;color:var(--muted)}
+#product-detail .pills{display:flex;flex-wrap:wrap;gap:7px}
+#product-detail .pill{font-variant-numeric:tabular-nums}
+#product-detail .price{font-size:19px;line-height:1.2;font-weight:650;letter-spacing:-.4px;margin:0 0 16px}
+#product-detail .image-zone + .alternatives[hidden] + .price{margin-top:16px}
+#product-detail .price small{font-size:12px;font-weight:400;color:var(--muted);letter-spacing:0}
+#product-detail .specs{margin:0;font-size:12px}
+#product-detail .specs div{display:flex;justify-content:space-between;gap:16px;padding:5px 0}
+#product-detail .specs dt{color:var(--muted)}
+#product-detail .specs dd{margin:0;text-align:right;min-width:0;overflow-wrap:anywhere}
+#product-detail .primary-specs{border-top:1px solid var(--pd-border);padding:9px 0 17px}
+#product-detail .sections{border-top:1px solid var(--pd-border);margin:2px 0 0}
+#product-detail .section{border-bottom:1px solid var(--pd-border)}
+#product-detail .toggle{width:100%;border:0;background:none;padding:13px 0;display:flex;justify-content:space-between;align-items:center;text-align:left;font-weight:600;font-size:11px;letter-spacing:.025em;text-transform:uppercase;transition:color .15s}
+#product-detail .toggle:hover{color:var(--muted)}
+#product-detail .sign{font-size:18px;font-weight:400;line-height:1;color:var(--muted)}
+#product-detail .fold{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .24s var(--ease),opacity .18s}
+#product-detail .fold>div{overflow:hidden;min-height:0}
+#product-detail .section.open .fold{grid-template-rows:1fr;opacity:1}
+#product-detail .fold p{font-size:12px;margin:0 0 15px;line-height:1.5}
+#product-detail .fold dl{padding-bottom:13px}
+#product-detail .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;font-size:10px;color:var(--muted)}
+#product-detail .foot .btn{flex:none}
+@media(max-width:420px){#product-detail{max-height:calc(100dvh - 24px);width:calc(100% - 24px)}#product-detail .foot{flex-wrap:wrap}#product-detail .foot .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){#product-detail,#product-detail *,#product-detail *::before,#product-detail *::after{animation:none!important;transition:none!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#product-detail{background:var(--panel)}}
+
+/* v23 — command-width product sheet. Keep v22 materials and controls. */
+#product-detail{width:min(614px,calc(100% - 36px))}
+#product-detail .product{max-width:none;padding:16px}
+#product-detail .pd-grid{display:grid;grid-template-columns:minmax(0, 220px) minmax(0,1fr);gap:20px;align-items:start}
+#product-detail .pd-media,#product-detail .pd-info{min-width:0}
+#product-detail .pd-media .alternatives{margin:12px 0 0}
+#product-detail .pd-info .price{margin:0 0 16px}
+#product-detail .pd-info .primary-specs{padding-bottom:13px}
+#product-detail .foot{border-top:1px solid var(--pd-border);padding-top:12px;margin-top:16px}
+@media(max-width:520px){
+ #product-detail{width:min(393px,calc(100% - 24px));max-height:calc(100dvh - 24px)}
+ #product-detail .pd-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+
+
+/* v24 — shared outline buttons, one-open details and nonblocking image reveal. */
+#product-detail .image-zone .product-image{animation:pdImageReveal 320ms ease-out both}
+@keyframes pdImageReveal{from{opacity:.18;filter:blur(12px);transform:scale(1.025)}to{opacity:1;filter:blur(0);transform:scale(1)}}
+
+
+/* v26 — compact product facts and a shared disclosure strip. */
+#product-detail .pd-info .price{font-size:24px;line-height:1.15;letter-spacing:-.8px;margin:0 0 18px;font-weight:650;font-variant-numeric:tabular-nums}
+#product-detail .pd-info .price small{font-size:12px;letter-spacing:0;margin-left:2px}
+#product-detail .pd-info .primary-specs{border:0;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+#product-detail .primary-specs div{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:0;min-width:0}
+#product-detail .primary-specs dt{font-size:11px;line-height:1.4;color:var(--muted)}
+#product-detail .primary-specs dd{font-size:14px;line-height:1.4;font-weight:500;text-align:left}
+#product-detail .primary-specs div:nth-child(2):not(:last-child){grid-column:1/-1;grid-row:2}
+#product-detail .primary-specs div:last-child{grid-column:2;grid-row:1}
+#product-detail .sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:4px;row-gap:0;border:0;margin:0;padding:3px;border:1px solid var(--pd-border);border-radius:12px;position:relative}
+#product-detail .sections:has(#pd-brew-section[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+#product-detail .section{display:contents;border:0}
+#product-detail .section[hidden]{display:none!important}
+#product-detail .toggle{grid-row:1;min-height:32px;width:100%;padding:5px 3px;gap:0;justify-content:center;border:1px solid transparent;border-radius:var(--button-radius);font-size:12px;font-weight:500;line-height:1.2;letter-spacing:0;text-transform:none;text-align:center;color:var(--muted);transition:background-color .15s,color .15s}
+#product-detail .toggle:hover{background:var(--pd-selection);color:var(--text)}
+#product-detail .toggle[aria-expanded=true]{background:var(--button-secondary);color:var(--text);font-weight:600;border-color:var(--pd-border)}
+#product-detail .toggle .sign{display:none}
+#product-detail .fold{grid-column:1/-1;grid-row:2;display:block;opacity:1;padding:12px 9px 8px;margin-top:3px;border-top:1px solid var(--pd-border);animation:pdDisclosureIn .18s ease-out both}
+#product-detail .fold[inert]{display:none}
+#product-detail .fold p{font-size:13px;line-height:1.6;margin:0;color:var(--text)}
+#product-detail .fold dl{padding:0;font-size:12px}
+#product-detail .fold dl div{padding:5px 0}
+#product-detail .fold dl dd{font-weight:500}
+@keyframes pdDisclosureIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#product-detail .fold{animation:none}}
+
+
+/* v27 — product facts and all six outlets, visible at a glance. */
+#product-detail .pd-info .price{margin:0 0 14px;font-size:24px;line-height:1.2}
+#product-detail .pd-info .primary-specs{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:12px;margin:0 0 16px;padding:0}
+#product-detail .pd-info .primary-specs div:nth-child(n){grid-column:auto;grid-row:auto}
+#product-detail .primary-specs dd{overflow-wrap:anywhere}
+#product-detail .pd-stock{border-top:1px solid var(--pd-border);padding-top:13px;margin-bottom:15px}
+#product-detail .pd-stock-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}
+#product-detail .pd-stock-head h3{font-size:12px;font-weight:550;margin:0;color:var(--text)}
+#product-detail .pd-stock-head small{font-size:10px;color:var(--muted)}
+#product-detail .stock-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--pd-border);border-radius:var(--button-radius);overflow:hidden;margin:0}
+#product-detail .stock-grid>div{min-width:0;padding:8px 10px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--pd-border);border-bottom:1px solid var(--pd-border)}
+#product-detail .stock-grid>div:nth-child(3n){border-right:0}
+#product-detail .stock-grid>div:nth-child(n+4){border-bottom:0}
+#product-detail .stock-grid dt{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:500;letter-spacing:.025em;color:var(--muted)}
+#product-detail .stock-grid dd{margin:0;font-size:15px;font-weight:550;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}
+#product-detail .stock-grid dd small{font-size:10px;font-weight:400;color:var(--muted);margin-left:2px}
+#product-detail .stock-grid .stock-unknown dd,#product-detail .stock-grid .stock-empty dd{color:var(--muted)}
+#product-detail .stock-grid .stock-current{background:var(--pd-selection)}
+#product-detail .stock-grid .stock-current dt{color:var(--text)}
+#product-detail .stock-current dt::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--green);flex:none}
+#product-detail .sections{grid-template-columns:repeat(2,minmax(0,1fr))}
+#product-detail .sections:has(#pd-brew-section[hidden]){grid-template-columns:minmax(0,1fr)}
+
+
+/* v28 — compact stock grid and continuously animated disclosure. */
+#product-detail .pd-stock{border-top:0;padding-top:0}
+#product-detail .pd-disclosure{grid-column:1/-1;grid-row:2;min-width:0;height:0;overflow:hidden}
+#product-detail .pd-disclosure-inner{min-width:0;display:flow-root}
+#product-detail .pd-disclosure .fold{display:block;opacity:1;margin:3px 0 0;padding:12px 9px 8px;animation:none;transition:none;transform:none}
+#product-detail .pd-disclosure .fold[hidden]{display:none!important}
+#product-detail .toggle{transition:background-color .24s cubic-bezier(.22,.8,.25,1),color .24s ease,border-color .24s ease}
+
+
+/* v33 — shared keyboard-profile style, in the product header. */
+#product-detail .product > .alternatives{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:0;border:0}
+#product-detail .product > .alternatives p{flex:none;font-size:12px;margin:0;color:var(--muted);white-space:nowrap}
+#product-detail .product > .alternatives .profile-switch{min-width:0;max-width:100%;flex-wrap:wrap;justify-content:flex-start;gap:3px}
+#product-detail .alternatives .btn{font-variant-numeric:tabular-nums;max-width:100%;height:auto;min-height:28px;white-space:normal;overflow-wrap:anywhere;text-align:center}
+#product-detail .load{cursor:default;pointer-events:none}
+#product-detail .load:hover{background:transparent;color:var(--muted)}
+@media(max-width:520px){#product-detail .product > .alternatives{align-items:flex-start;flex-direction:column;gap:6px}#product-detail .alternatives .profile-switch{width:100%}}
+
+
+/* v34 — compact recommendation strip, never includes the current product. */
+#product-detail .product > .alternatives{justify-content:flex-start;gap:10px;margin-bottom:14px;align-items:center;flex-direction:row;flex-wrap:wrap}
+#product-detail .product > .alternatives p{display:flex;align-items:center;gap:5px;font-size:12px}
+#product-detail .product > .alternatives .profile-switch{width:auto;max-width:100%;flex:0 1 auto;flex-wrap:wrap;gap:3px}
+#product-detail .alternatives .profile-switch .btn{padding-inline:11px;white-space:nowrap;overflow-wrap:normal;font-weight:500;min-width:64px;max-width:100%}
+#product-detail .alternatives .profile-switch .btn:hover{background:var(--button-secondary);color:var(--text)}
+@media(max-width:390px){#product-detail .product > .alternatives .profile-switch{flex:1 1 100%;width:100%}#product-detail .alternatives .profile-switch .btn{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;padding-inline:6px}}
+
+/* v39 — alternative codes beneath product information, keeping the photo column clean. */
+#product-detail .pd-info .alternatives{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin:14px 0 0;padding:0;border:0}
+#product-detail .pd-info .alternatives p{font-size:12px;line-height:1.3;margin:0;color:var(--muted)}
+#product-detail .pd-info .alternatives .pills{display:flex;flex-wrap:wrap;gap:5px;max-width:100%;min-width:0}
+#product-detail .pd-info .alternatives .pills .code{display:inline-flex;align-items:center;justify-content:center;height:auto;min-height:28px;padding:4px 10px;border:1px solid var(--pd-border);border-radius:var(--button-radius);font-size:15px;font-variant-numeric:tabular-nums;font-weight:500;line-height:1.3;letter-spacing:.02em;color:var(--text);background:transparent;max-width:100%;overflow-wrap:anywhere;white-space:normal;word-break:normal}
+#product-detail .pd-info .alternatives .pills .code:hover{background:var(--pd-selection)}
+
+/* v43 — price and product facts restored above inventory in the right column. */
+#product-detail .pd-facts{margin:0 0 16px;min-width:0}
+#product-detail .pd-facts .price{font-size:24px;line-height:1.2;letter-spacing:-.8px;font-weight:650;font-variant-numeric:tabular-nums;margin:0 0 14px}
+#product-detail .pd-facts .price small{font-size:12px;letter-spacing:0;margin-left:2px}
+#product-detail .pd-facts .primary-specs{border:0;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:12px}
+#product-detail .pd-facts .primary-specs div:nth-child(n){grid-column:auto;grid-row:auto}
+#product-detail .pd-facts .primary-specs div:only-child{grid-column:1/-1}
+/* v41 — independent top-aligned facts; wrapped notes never push the tea type down. */
+#product-detail .pd-facts .primary-specs{align-items:start}
+#product-detail .pd-facts .primary-specs div{justify-content:flex-start;align-self:start}
+
+
+@font-face{font-family:"Pixelify Sans";font-style:normal;font-weight:600;font-display:swap;src:url(data:font/ttf;base64,AAEAAAAQAQAABAAAR0RFRgARAAUAAAEsAAAAFkdQT1MsQyTcAAADAAAAAKJHU1VCuPy46gAAAcAAAAAoT1MvMmS4W6cAAAKgAAAAYFNUQVR5kmrlAAAB6AAAACpjbWFwALABNQAAAkwAAABUZ2FzcAAAABAAAAEUAAAACGdseWZYZQSVAAADpAAAASZoZWFkJaUftgAAAhQAAAA2aGhlYQfiAmAAAAGcAAAAJGhtdHgM6gFYAAABRAAAABhsb2NhAToA/AAAARwAAAAObWF4cAAVAIoAAAFcAAAAIG5hbWUwR1MzAAAEzAAAAkJwb3N0/7gAMgAAAXwAAAAgcHJlcGgGjIUAAAEMAAAAB7gB/4WwBI0AAAEAAf//AA8AAAAVADcAVABwAJMAkwAAAAEAAAAMAAAAAAAAAAIAAQABAAQAAQAAAs4AZAJVAD0CVQA9AlUAPQJVAD0AyAAAAAEAAAAGAFAABwA4AAQAAQAAAAAAAAAAAAAAAAADAAEAAwAAAAAAAP+1ADIAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAADmP7oAAAEq//Z/sYEbgABAAAAAAAAAAAAAAAAAAAABgABAAAACgAmACYAAkRGTFQAEmxhdG4ADgAAAAAABAAAAAD//wAAAAAAAQABAAgAAQAAABQAAQAAABwAAndnaHQBAAAAAAIAAQAAAAABAwJYAAAAAAABAAAAAQAAw5QkcV8PPPUAAwPoAAAAAOEfcjAAAAAA4SdqHf/Z/u0EbgOZAAAABgACAAAAAAAAAAAAAgAAAAMAAAAUAAMAAQAAABQABABAAAAADAAIAAIABAAgAEEAQwBPAFL//wAAACAAQQBDAE8AUv///+X/wP+//7T/sgABAAAAAAAAAAAAAAAAAAQCRQJYAAUAAAK8AooAAACMArwCigAAAd0AMgD6AAAAAAAAAAAAAAAAoAAC70AAAFsAAAAAAAAAAE5PTkUAwAAgAFIDmP7oAAADmgEhIAAAnwAAAAABzQK8AAAAIAADAAEAAAAKACQAMgACREZMVAAObGF0bgAOAAQAAAAA//8AAQAAAAFrZXJuAAgAAAABAAAAAQAEAAIACAACAFQACgACACgABAAAAEAAMgADAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQADAAEAAgADAAEAAQAEAAMAAQABAAIAAQABAAIAAQACAAEADAAEAAAAAQASAAEAAQABAAEAAv/2AAAAAgBk/3ICagKjAAMABwAAFxEhESUhESFkAgb+cAEa/uaOAzH8z3YCRQAAAgA9//UCGAJ8AA8AFwAAFxEzNTM1MxUzFTMRIzUjFREzNSM1IxUjPVlYeFhad+7uWTxZCwHYV1hYV/4orq4BK4hXVwABAD3/9QIYAnwAEwAAFzUjETM1IRUzFSM1IxEzNTMVIxWWWVkBKFp37u53WgtWAdlYWNOu/nKv1VYAAgA9//UCGAJ8AAsADwAAFzUjETM1IRUzESMVJTMRI5ZZWQEoWlr+9e7uC1YB2VhY/idWfAGOAAACAD3/9QIYAnwAEwAXAAAXETM1IRUzESMVIxUzFSM1IzUjFREzNSM9WQEoWlorWHVbaO7uCwIvWFj+11gyfFZYrgEr3wAAAAAAAAoAfgADAAEECQAAALQBEAADAAEECQABACwA5AADAAEECQACAA4A1gADAAEECQADAEAAlgADAAEECQAEACwA5AADAAEECQAFABoAfAADAAEECQAGACoAUgADAAEECQAOADYAHAADAAEECQEAAAwAEAADAAEECQEDABAAAABTAGUAbQBpAEIAbwBsAGQAVwBlAGkAZwBoAHQAaAB0AHQAcABzADoALwAvAHMAYwByAGkAcAB0AHMALgBzAGkAbAAuAG8AcgBnAC8ATwBGAEwAUABpAHgAZQBsAGkAZgB5AFMAYQBuAHMALQBTAGUAbQBpAEIAbwBsAGQAVgBlAHIAcwBpAG8AbgAgADEALgAwADAAMAAxAC4AMAAwADAAOwBOAE8ATgBFADsAUABpAHgAZQBsAGkAZgB5AFMAYQBuAHMALQBTAGUAbQBpAEIAbwBsAGQAUgBlAGcAdQBsAGEAcgBQAGkAeABlAGwAaQBmAHkAIABTAGEAbgBzACAAUwBlAG0AaQBCAG8AbABkAEMAbwBwAHkAcgBpAGcAaAB0ACAAMgAwADIAMQAgAFQAaABlACAAUABpAHgAZQBsAGkAZgB5ACAAUwBhAG4AcwAgAFAAcgBvAGoAZQBjAHQAIABBAHUAdABoAG8AcgBzACAAKABoAHQAdABwAHMAOgAvAC8AZwBpAHQAaAB1AGIALgBjAG8AbQAvAGUAaQBmAGUAdAB4AC8AUABpAHgAZQBsAGkAZgB5AC0AUwBhAG4AcwApAAA=) format("truetype")}
+[hidden]{display:none!important}
+button,a,input,summary{-webkit-tap-highlight-color:transparent}
+.orca-home{padding:0;display:flex;align-items:center;min-height:32px;flex:none}
+.brand .orca-home strong{font-family:"Pixelify Sans",monospace;font-size:24px;letter-spacing:-.8px;font-weight:600;line-height:1}
+.device-switch{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--line);border-radius:7px;flex:none}
+.device-switch .btn{padding:0 8px;height:27px;min-width:42px;border-radius:5px;font-size:11px;color:var(--muted);box-shadow:none}
+.device-switch .btn[aria-pressed=true]{background:var(--hover);color:var(--text);font-weight:600}
+.device-switch .btn:focus-visible{outline:2px solid var(--control-ring);outline-offset:1px}
+.brand{gap:8px}
+#mac-page .pos-test-body{display:contents}
+#mac-page #pos-title{font-size:27px;letter-spacing:-1px;margin:0;font-weight:650}
+#mac-page .pos-test-body .heading{margin:9px 0 25px}
+#mac-drawer-close{flex:none}
+@media(max-width:900px){.navbar .brand small{display:none}.brand{gap:5px}.navbar{grid-template-columns:auto minmax(110px,1fr) auto;gap:10px;padding-inline:14px}}
+@media(max-width:730px){.navbar{grid-template-columns:auto minmax(60px,1fr) auto;gap:6px;padding-inline:8px}.brand{gap:3px}.device-switch .btn{padding-inline:5px;min-width:36px}.brand .orca-home strong{font-size:21px}.navbar .brand .icon-button{width:28px}.navbar .search span{display:none}}
+/* iPad mode: V43 on top of the native visual viewport. */
+html[data-device=ipad]{--nav:64px}
+html[data-device=ipad] .navbar{grid-template-columns:minmax(0,1fr) minmax(150px,340px) minmax(0,1fr);padding:0 22px;gap:16px;min-height:var(--nav)}
+html[data-device=ipad] .brand{gap:9px}
+html[data-device=ipad] .orca-home{min-height:44px}
+html[data-device=ipad] .navbar .brand .icon-button,html[data-device=ipad] .navbar .statusbar .icon-button{width:40px;height:44px}
+html[data-device=ipad] .navbar .search{height:40px;border-radius:9px;font-size:14px}
+html[data-device=ipad] .statusbar{gap:4px}
+html[data-device=ipad] .device-switch .btn{height:31px}
+html[data-device=ipad] #app-main{max-width:1120px;padding:calc(var(--nav) + 27px) 24px 36px}
+html[data-device=ipad] #home-page{min-height:calc(100dvh - var(--nav) - 65px)}
+html[data-device=ipad] #ipad-pos-eyebrow{display:none}
+html[data-device=ipad] #pos-title{font-size:23px;margin:0;letter-spacing:-.7px}
+.settings-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 20px}
+.settings-heading h1{font-size:28px;line-height:1.1}.settings-heading p{color:var(--muted);margin:6px 0 0}
+.settings-actions{display:flex;align-items:center;gap:8px}.settings-actions .btn{height:42px}
+.settings-tabs{display:flex;gap:6px;padding:5px;margin-bottom:12px;background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow-x:auto;scrollbar-width:none}
+.settings-tabs .btn{height:43px;display:flex;align-items:center;justify-content:center;gap:9px;flex:1;white-space:nowrap;border-radius:7px;color:var(--muted)}
+.settings-tabs .btn[aria-pressed=true]{background:var(--hover);color:var(--text);font-weight:600}.settings-tabs .pulse{margin:0 3px}
+.settings-panel .drawer-head{padding:16px 20px}.settings-panel .drawer-head h2{font-size:17px}.settings-panel .drawer-body{padding:20px}.settings-panel .note{margin-bottom:0}
+.settings-panel .setting-row{min-height:45px}
+.pos-test{scroll-margin-top:calc(var(--nav) + 14px)}.pos-test-body{padding:16px}.pos-test-body .heading{margin:0 0 14px}
+.side .btn[aria-current=page]{background:var(--hover);color:var(--text)}
+
+/* Spotlight keeps every original V43 visual rule except the iPad's top
+   anchor and scrolling bounds. There is deliberately no keyboard imitation. */
+html[data-device=ipad].spotlight-open,html[data-device=ipad].spotlight-open body{overflow:hidden;overscroll-behavior:none}
+html[data-device=ipad] .command-overlay{--command-top:max(12px,env(safe-area-inset-top));inset:auto;top:var(--vv-top,0px);left:var(--vv-left,0px);width:var(--vv-width,100vw);height:var(--vv-height,100dvh);padding:var(--command-top) 18px max(12px,env(safe-area-inset-bottom));align-items:flex-start;overflow:hidden}
+html[data-device=ipad] .command-palette{max-height:100%}
+html.device-switching .command-overlay{transition:none!important;visibility:hidden!important}
+html.device-switching .command-palette{transition:none!important;opacity:0!important}
+html[data-device=ipad] .command-body{min-height:0;overflow:hidden}
+html[data-device=ipad] .command-results{min-height:0;max-height:350px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html[data-device=ipad] .command-head input{font-size:16px}
+html[data-device=ipad] .command-head input::-webkit-search-cancel-button{display:none}
+html[data-device=ipad] .product-search input{font-size:16px}
+@media(pointer:coarse){html[data-device=ipad] .status-item .tip{display:none!important}}
+@media(max-width:900px){
+ html[data-device=ipad] .navbar{padding-inline:12px;gap:8px;grid-template-columns:auto minmax(80px,1fr) auto}
+ html[data-device=ipad] .navbar .brand small,html[data-device=ipad] .navbar .clock,html[data-device=ipad] .navbar .separator{display:none}
+ html[data-device=ipad] #app-main{padding:calc(var(--nav) + 20px) 16px 28px}
+ .settings-tabs{gap:3px}.settings-tabs .btn{gap:5px;font-size:12px}
+ .settings-tabs .btn svg{width:15px;height:15px}
+}
+@media(max-width:560px){
+ html[data-device=ipad] .navbar .brand{gap:3px}
+ html[data-device=ipad] .navbar .brand .icon-button,html[data-device=ipad] .navbar .statusbar .icon-button{width:30px;height:44px}
+ html[data-device=ipad] .brand .orca-home strong{font-size:21px}
+ html[data-device=ipad] .navbar .statusbar{gap:0}
+ html[data-device=ipad] .navbar .search{gap:6px;padding-inline:8px}
+ html[data-device=ipad] .navbar .search span{display:none}
+ .settings-tabs .btn{justify-content:flex-start;flex:none}
+ .settings-panel .drawer-body{padding:14px}.settings-actions .btn{min-width:40px}
+}
+
+</style>
+<!-- Embedded font license:
+Copyright 2021 The Pixelify Sans Project Authors (https://github.com/eifetx/Pixelify-Sans)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+<symbol id="i-menu" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4 4"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5.8 8a7 7 0 0 1 11.7-2L20 9M4 15l2.5 3A7 7 0 0 0 18.2 16"/></symbol>
+<symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-3"/><path d="M7 14h10v7H7zM17 12h1"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M10 3h4l.6 2.4 2 .9 2.2-1.2 2.1 3.5-1.7 1.8.1 2.4 1.7 1.8-2.1 3.5-2.2-1.1-2 .9L14 21h-4l-.6-2.4-2-.9-2.2 1.2-2.1-3.5 1.7-1.8-.1-2.4-1.7-1.8 2.1-3.5 2.2 1.1 2-.9z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-package" viewBox="0 0 24 24"><path d="M3 7 12 3l9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10M7.5 5l9 4"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1 9 9 0 1 0 20.9 13.4Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9 17a4 4 0 0 1 6 0M12 20h.01"/></symbol>
+</defs></svg>
+<header class="navbar"><div class="brand"><button class="btn icon-button" data-variant="ghost" data-size="icon-md" id="menu" aria-label="Open navigation" aria-expanded="false"><svg><use href="#i-menu"/></svg></button><button id="home-link" class="orca-home" aria-label="ORCA home" aria-current="page"><strong>ORCA</strong></button><small>v1.0</small><div class="device-switch" role="group" aria-label="Device layout"><button class="btn" type="button" data-variant="ghost" data-device-option="mac" aria-pressed="true">Mac</button><button class="btn" type="button" data-variant="ghost" data-device-option="ipad" aria-pressed="false">iPad</button></div></div><button class="search" id="search"><svg><use href="#i-search"/></svg><span>Search anything...</span><kbd id="shortcut" data-shortcut="search">⌘ K</kbd></button><div class="statusbar" id="statusbar"></div></header>
+<main id="app-main" class="content">
+  <div id="mac-page" aria-label="Point of sale"></div>
+  <section id="home-page" aria-label="Main screen"></section>
+  <section id="settings-page" hidden aria-label="Settings page">
+    <div class="settings-heading"><div><h1>Settings</h1><p>System information and preferences</p></div><div class="settings-actions"><button class="btn icon-button" data-variant="ghost" data-size="icon-md" id="theme" aria-label="Toggle dark mode"><svg><use href="#i-moon"/></svg></button><button class="btn" data-variant="outline" id="close">Done</button></div></div>
+    <nav class="settings-tabs" aria-label="System categories" id="settings-tabs"></nav>
+    <section class="surface settings-panel" id="drawer" aria-label="System information"><div class="drawer-head"><h2 id="drawer-title">Settings</h2><button class="btn icon-button" data-variant="ghost" data-size="icon-md" id="mac-drawer-close" aria-label="Close settings" hidden><svg><use href="#i-close"/></svg></button></div><div class="drawer-body" id="drawer-body"></div></section><section class="surface demo"><div><strong>Simulated connection</strong><p>Toggle the status indicator between online and offline.</p></div><div class="actions"><span id="demo-label" class="signal-label" role="status">Online</span><button class="switch" id="network-toggle" role="switch" aria-label="Simulated internet connection" aria-checked="true"></button><button class="btn" data-variant="destructive" data-size="sm" id="reset">Reset demo</button></div></section><section class="surface keyboard-preview"><div><strong>Keyboard profile</strong><p id="profile-note">Automatically detect your operating system.</p></div><div class="profile-switch" role="group" aria-label="Keyboard profile"><button class="btn" data-variant="ghost" data-size="sm" data-profile="auto" aria-pressed="true">Auto</button><button class="btn" data-variant="ghost" data-size="sm" data-profile="mac" aria-pressed="false">macOS</button><button class="btn" data-variant="ghost" data-size="sm" data-profile="win" aria-pressed="false">Windows</button></div></section><details class="surface keycap-reference" id="keyboard-reference"><summary>Keyboard symbol reference</summary><div class="keycap-reference-body"><p id="keycap-reference-note">Keyboard symbols for the selected profile. Click any key to copy its label.</p><div class="keycap-combos"><span><kbd data-shortcut="search">⌘ K</kbd> Global search</span><span><kbd data-shortcut="productSearch">⌘ I</kbd> Order search</span><span><kbd data-shortcut="addOrder">⌘ ⏎</kbd> Add from global search</span><span><kbd data-shortcut="up">↑</kbd><kbd data-shortcut="down">↓</kbd> Navigate</span><span><kbd data-shortcut="enter">⏎</kbd> Open</span><span><kbd data-shortcut="escape">⎋</kbd> Close</span></div><div class="keycap-grid" id="keycap-grid"></div><p class="keycap-copy-status" id="keycap-copy-status" role="status">Select a keycap to copy its symbol.</p><p>ORCA keycap specification · 22px height · 5px corner radius · 12px system font. Unicode text, no external icon library. Reference: <a href="https://developer.apple.com/design/human-interface-guidelines/keyboards" target="_blank" rel="noopener noreferrer">Apple keyboard guidelines</a>.</p></div></details><details class="surface button-library"><summary>Button interaction lab</summary><div class="button-library-body"><p>ORCA / documented shadcn.io variants and behaviour · Apple red</p><section class="button-demo"><h3>Size</h3><div class="button-stage"><div class="button-pair"><button type="button" class="btn" data-variant="outline" data-size="xs" data-example="xs">XS</button><button type="button" class="btn" data-variant="outline" data-size="icon-xs" aria-label="xs icon" data-example="Icon"><svg aria-hidden="true" ><use href="#i-settings"/></svg></button></div><div class="button-pair"><button type="button" class="btn" data-variant="outline" data-size="sm" data-example="sm">SM</button><button type="button" class="btn" data-variant="outline" data-size="icon-sm" aria-label="sm icon" data-example="Icon"><svg aria-hidden="true" ><use href="#i-settings"/></svg></button></div><div class="button-pair"><button type="button" class="btn" data-variant="outline" data-size="md" data-example="md">MD</button><button type="button" class="btn" data-variant="outline" data-size="icon-md" aria-label="md icon" data-example="Icon"><svg aria-hidden="true" ><use href="#i-settings"/></svg></button></div><div class="button-pair"><button type="button" class="btn" data-variant="outline" data-size="lg" data-example="lg">LG</button><button type="button" class="btn" data-variant="outline" data-size="icon-lg" aria-label="lg icon" data-example="Icon"><svg aria-hidden="true" ><use href="#i-settings"/></svg></button></div><div class="button-pair"><button type="button" class="btn" data-variant="outline" data-size="xl" data-example="xl">XL</button><button type="button" class="btn" data-variant="outline" data-size="icon-xl" aria-label="xl icon" data-example="Icon"><svg aria-hidden="true" ><use href="#i-settings"/></svg></button></div></div></section><section class="button-demo"><h3>Default</h3><div class="button-stage"><button type="button" class="btn" data-variant="default" data-size="md" data-example="Default">Default</button></div></section><section class="button-demo"><h3>Outline</h3><div class="button-stage"><button type="button" class="btn" data-variant="outline" data-size="md" data-example="Outline">Outline</button></div></section><section class="button-demo"><h3>Secondary</h3><div class="button-stage"><button type="button" class="btn" data-variant="secondary" data-size="md" data-example="Secondary">Secondary</button></div></section><section class="button-demo"><h3>Ghost</h3><div class="button-stage"><button type="button" class="btn" data-variant="ghost" data-size="md" data-example="Ghost">Ghost</button></div></section><section class="button-demo"><h3>Destructive</h3><div class="button-stage"><button type="button" class="btn" data-variant="destructive" data-size="md" data-example="Destructive">Destructive</button></div></section><section class="button-demo"><h3>Link</h3><div class="button-stage"><button type="button" class="btn" data-variant="link" data-size="md" data-example="Link">Link</button></div></section><section class="button-demo"><h3>Icon</h3><div class="button-stage"><button type="button" class="btn" data-variant="outline" data-size="icon-md" aria-label="Settings" data-example="Icon"><svg aria-hidden="true" ><use href="#i-settings"/></svg></button></div></section><section class="button-demo"><h3>With icon</h3><div class="button-stage"><button type="button" class="btn" data-variant="outline" data-size="md" data-example="Search"><svg aria-hidden="true" data-icon="inline-start"><use href="#i-search"/></svg>Search</button><button type="button" class="btn" data-variant="secondary" data-size="md" data-example="Print">Print<svg aria-hidden="true" data-icon="inline-end"><use href="#i-printer"/></svg></button></div></section><section class="button-demo"><h3>Rounded</h3><div class="button-stage"><button type="button" class="btn" data-variant="default" data-size="md" data-pill data-example="Rounded">Get started</button><button type="button" class="btn" data-variant="outline" data-size="icon-md" data-pill aria-label="Settings" data-example="Rounded icon"><svg aria-hidden="true" ><use href="#i-settings"/></svg></button></div></section><section class="button-demo"><h3>Spinner</h3><div class="button-stage"><button type="button" class="btn" data-variant="secondary" data-size="md" disabled><span class="button-spinner" aria-hidden="true"></span>Generating</button><button type="button" class="btn" data-variant="outline" data-size="md" disabled>Downloading<span class="button-spinner" aria-hidden="true"></span></button></div></section><section class="button-demo"><h3>Loading</h3><div class="button-stage"><button type="button" class="btn" data-variant="default" data-size="md" id="loading-demo" aria-busy="false"><span class="loading-label">Save changes</span><span class="button-spinner center" aria-hidden="true"></span><span class="sr-only" aria-hidden="true" id="loading-status">Saving</span></button></div><p>Click to test a two-second save without width changes.</p></section><section class="button-demo"><h3>As link</h3><div class="button-stage"><a class="btn" data-variant="secondary" data-size="sm" href="#floor-title" id="floor-link">Go to floor</a></div></section><section class="button-demo"><h3>RTL</h3><div class="button-stage"><div dir="rtl" class="button-samples"><button type="button" class="btn" data-variant="outline" data-size="md" data-example="Save">حفظ</button><button type="button" class="btn" data-variant="destructive" data-size="md" data-example="Delete">حذف</button><button type="button" class="btn" data-variant="secondary" data-size="md" data-example="Print">طباعة<svg aria-hidden="true" data-icon="inline-end"><use href="#i-printer"/></svg></button></div></div></section><p class="button-sample-feedback" id="button-feedback" role="status">Try any sample button — no real transaction is affected.</p></div></details><p class="note">Demo environment · Diagnostic, catalogue, inventory and order data are simulated.</p>
+    <details class="surface keycap-reference pos-test" id="pos-test"><summary>POS demo</summary><div class="pos-test-body" id="pos-body"><div class="eyebrow" id="ipad-pos-eyebrow">ORCA / Point of sale</div><div class="heading" id="pos-heading"><div><h1 id="pos-title">Floor</h1><p>TWG Gardens · Main salon</p></div></div><section class="surface" id="overview"><div class="surface-head"><strong id="floor-title">Table overview</strong><div class="tabs"><button class="btn active" data-variant="ghost" data-size="sm" aria-pressed="true" data-mode="Floor">Floor</button><button class="btn" data-variant="ghost" data-size="sm" aria-pressed="false" data-mode="Takeaway">Takeaway</button></div></div><div class="floor" id="floor"></div><div class="floor-footer"><div class="state-legend"><span><i class="legend-dot"></i>Available</span><span><i class="legend-dot ordered"></i>Ordered</span><span><i class="legend-dot printed"></i>Printed</span></div><span class="floor-hint">Click a table to cycle its demo state.</span></div></section><section class="surface order-view" id="order-view" hidden><div class="surface-head order-header"><div class="order-heading"><button class="btn" data-variant="outline" data-size="sm" id="order-back">← Takeaway</button><div><strong id="order-title">TA03</strong><small id="order-id"></small></div></div><span class="signal-label">Order open</span></div><div class="order-layout"><section class="product-pane" aria-label="Product entry"><div class="product-search" id="product-search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="product-query" type="text" placeholder="Search product name or code..." role="combobox" aria-label="Search products in current order" aria-autocomplete="list" aria-controls="product-results" aria-expanded="true" autocomplete="off" spellcheck="false"><kbd data-shortcut="productSearch">⌘ I</kbd></div><div class="product-results" id="product-results" role="listbox" aria-label="Products"></div><div class="product-hints"><span><kbd data-shortcut="up">↑</kbd><kbd data-shortcut="down">↓</kbd> Navigate</span><span><kbd data-shortcut="enter">⏎</kbd> Add item</span><span><kbd>Esc</kbd> Clear</span></div><p class="order-message" id="order-message" role="status"></p></section><section class="basket-pane" aria-label="Current order"><div class="surface-head" style="padding:0 0 14px"><strong>Current order</strong><span id="basket-count" class="floor-hint">0 items</span></div><div class="basket-lines" id="basket-lines"></div><div class="basket-total"><span>Subtotal</span><strong id="basket-total">RM 0.00</strong></div><div class="basket-actions"><button class="btn" data-variant="outline" id="park-order">Back to takeaway</button><button class="btn" data-variant="default" id="complete-order">Complete demo order</button></div><p class="order-demo-label">Sample catalogue · no real payment or inventory connection.</p></section></div></section></div></details>
+  </section>
+</main>
+<div class="overlay" id="overlay"></div>
+<aside class="side" id="side" aria-label="Navigation" inert></aside><div class="command-overlay" id="commandOverlay" inert aria-hidden="true"><section class="command-palette" role="dialog" aria-modal="true" aria-label="Command search"><div class="command-head"><span class="search-icon"></span><input id="query" type="text" inputmode="search" enterkeyhint="search" autocapitalize="none" autocorrect="off" placeholder="Search products, pages or actions..." role="combobox" aria-autocomplete="list" aria-controls="results" aria-expanded="false" autocomplete="off" spellcheck="false"><button class="command-close" id="closeSearch" aria-label="Close search (Esc)" aria-keyshortcuts="Escape"><span aria-hidden="true">Esc</span><svg aria-hidden="true"><use href="#i-close"/></svg></button></div><div class="command-body" id="commandBody"><div class="command-content" id="commandContent"><div class="command-empty" id="empty"><span class="modifier-symbol" id="modifier-symbol" aria-hidden="true">⌘</span><span>Type a command or search...</span></div><div class="command-results" id="results" role="listbox" aria-label="Search results" hidden></div><div class="command-foot" id="foot" hidden><span class="key-hint"><span class="key-pair"><kbd data-shortcut="up">↑</kbd><kbd data-shortcut="down">↓</kbd></span> Navigate</span><span class="key-hint"><kbd data-shortcut="enter">⏎</kbd> Open</span><span class="key-hint"><kbd aria-label="Escape" title="Escape">Esc</kbd> Close</span><span class="key-hint" id="global-add-hint" hidden><kbd data-shortcut="addOrder">⌘ ⏎</kbd> <span id="global-add-label">New order</span></span><span class="local">Local search</span></div></div></div></section></div>
+<div class="global-notice" id="global-notice" role="status" hidden></div><dialog class="sheet" id="product-detail" aria-labelledby="detail-title"><article class="product">
+<div class="topline"><span class="code" id="pd-code"></span><button class="close command-close" id="detail-close" autofocus aria-label="Close product">Esc <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg></button></div>
+<h2 class="name" id="detail-title"></h2>
+<div class="pd-grid"><div class="pd-media"><div class="image-zone" id="pd-image-zone"><div class="load" id="pd-load" role="status" aria-live="polite"><span class="cloud-wrap" aria-hidden="true"><img class="cloud" src="https://help.apple.com/assets/6AAB1A7B3D258762A20204E6/6AAB1A7EA2303D266D0C0FD9/en_AU/a4a780d34c1832b70389546b59f48fd6.png" alt="" onload="this.classList.add('ready')" onerror="this.parentElement.hidden=true"></span><span class="load-label"></span></div></div>
+
+</div><div class="pd-info"><div class="pd-facts"><p class="price" id="pd-price"></p><dl class="specs primary-specs" id="pd-specs"></dl></div><section class="pd-stock" aria-label="Outlet availability"><dl class="stock-grid" id="pd-stock-rows"></dl></section>
+<div class="sections">
+<section class="section"><button class="toggle" aria-expanded="false" aria-controls="pd-description">Description <span class="sign">+</span></button></section>
+<section class="section" id="pd-brew-section"><button class="toggle" aria-expanded="false" aria-controls="pd-brewing" aria-label="Brewing instructions">Brewing <span class="sign">+</span></button></section>
+<div class="pd-disclosure" id="pd-disclosure"><div class="pd-disclosure-inner">
+<div class="fold" id="pd-description" inert hidden><div><p id="pd-desc-text"></p></div></div>
+<div class="fold" id="pd-brewing" inert hidden><div><dl class="specs" id="pd-brew-rows"></dl></div></div>
+</div></div>
+</div>
+<div class="alternatives" id="pd-alternatives"><p>Alternative <span aria-hidden="true">↓</span></p><div class="pills" role="group" aria-label="Alternative teas" id="pd-pills"></div></div>
+</div></div>
+
+</article></dialog><dialog class="reset-dialog" id="complete-dialog" aria-labelledby="complete-title"><h2 id="complete-title">Complete demo order?</h2><p id="complete-description"></p><div class="actions"><button class="btn" data-variant="outline" id="complete-cancel" autofocus>Cancel</button><button class="btn" data-variant="default" id="complete-confirm">Complete</button></div></dialog><dialog class="reset-dialog" id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Reset demo?</h2><p>This restores the sample tables, connection status, theme and keyboard profile. No real data will be affected.</p><div class="actions"><button class="btn" data-variant="outline" data-size="md" id="reset-cancel" autofocus>Cancel</button><button class="btn" data-variant="destructive" data-size="md" id="reset-confirm">Reset demo</button></div></dialog><script>
+const $=id=>document.getElementById(id);const icon=name=>`<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;let currentPage='home';let deviceMode='mac';let online=true,active=null,syncTime='Just now',mode='Floor',syncBusy=false,syncTimer=0;const platform=navigator.userAgentData?.platform || navigator.platform || navigator.userAgent;
+const detectedApple=/Mac|iPhone|iPad|iPod/i.test(platform);let profile='auto';let apple=detectedApple;
+try{const saved=localStorage.getItem('orca-keyboard-profile');if(['auto','mac','win'].includes(saved))profile=saved}catch(e){}
+// Register key combinations once; all UI hints use the same platform-aware formatter.
+const shortcuts={productSearch:{mod:true,key:'I',mac:'⌘ I',win:'Ctrl + I',name:'Focus order product search'},addOrder:{mod:true,key:'Enter',mac:'⌘ ⏎',win:'Ctrl + Enter',name:'Add product to order'},search:{mod:true,key:'K',mac:'⌘ K',win:'Ctrl + K',name:'Global search'},escape:{key:'Escape',mac:'⎋',win:'Esc',name:'Escape'},up:{key:'ArrowUp',mac:'↑',win:'↑',name:'Up Arrow'},down:{key:'ArrowDown',mac:'↓',win:'↓',name:'Down Arrow'},enter:{key:'Enter',mac:'⏎',win:'Enter',name:'Return / Enter'}};
+const keyDirectory=[['command','⌘','Ctrl','Command','Control'],['option','⌥','Alt','Option','Alt'],['control','⌃','Ctrl','Control','Control'],['shift','⇧','Shift','Shift','Shift'],['return','⏎','Enter','Return','Enter'],['enter','⌤','Enter','Keypad Enter','Keypad Enter'],['escape','⎋','Esc','Escape','Escape'],['tab','⇥','Tab','Tab','Tab'],['backtab','⇤','Shift + Tab','Back Tab','Back Tab'],['delete','⌫','Backspace','Delete','Backspace'],['forward-delete','⌦','Del','Forward Delete','Delete'],['space','␣','Space','Space','Space'],['up','↑','↑','Up Arrow','Up Arrow'],['down','↓','↓','Down Arrow','Down Arrow'],['left','←','←','Left Arrow','Left Arrow'],['right','→','→','Right Arrow','Right Arrow'],['pageup','⇞','PgUp','Page Up','Page Up'],['pagedown','⇟','PgDn','Page Down','Page Down'],['home','↖','Home','Home','Home'],['end','↘','End','End','End'],['fn','fn','Fn','Function','Function']];
+function shortcutLabel(id){const spec=shortcuts[id];return spec?(apple?spec.mac:spec.win):''}
+function renderShortcutHints(scope=document){scope.querySelectorAll('[data-shortcut]').forEach(el=>{const id=el.dataset.shortcut,spec=shortcuts[id];if(!spec)return;el.textContent=shortcutLabel(id);el.dataset.platform=apple?'mac':'win';if(el.tagName==='KBD'){const name=id==='search'?(apple?'Command K':'Control K'):id==='enter'?(apple?'Return':'Enter'):spec.name;el.setAttribute('aria-label',name);el.title=name}})}
+function renderKeyDirectory(){const grid=$('keycap-grid');grid.replaceChildren();for(const [id,mac,win,macName,winName] of keyDirectory){if(!apple&&id==='command')continue;const symbol=apple?mac:win,name=apple?macName:winName;const b=document.createElement('button');b.type='button';b.className='keycap-sample';b.dataset.copyKey=symbol;b.setAttribute('aria-label','Copy '+name+' symbol');const k=document.createElement('kbd');k.textContent=symbol;k.setAttribute('aria-hidden','true');const label=document.createElement('span');label.textContent=name;b.append(k,label);grid.append(b)}$('keycap-reference-note').textContent=(apple?'macOS':'Windows')+' keyboard symbols · click any key to copy its label.';$('keycap-copy-status').textContent='Select a keycap to copy its symbol.'}
+async function copyKey(symbol){try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(symbol)}catch(e){const t=document.createElement('textarea');t.value=symbol;t.style.cssText='position:fixed;left:-9999px;top:0';document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();if(!ok){$('keycap-copy-status').textContent='Clipboard unavailable. Symbol: '+symbol;return}}$('keycap-copy-status').textContent='Copied '+symbol+' to clipboard.'}
+$('keycap-grid').addEventListener('click',e=>{const b=e.target.closest('[data-copy-key]');if(b)copyKey(b.dataset.copyKey)});
+function applyProfile(value){profile=value;apple=profile==='auto'?detectedApple:profile==='mac';renderShortcutHints();renderKeyDirectory();$('search').setAttribute('aria-keyshortcuts',apple?'Meta+K':'Control+K');$('product-query').setAttribute('aria-keyshortcuts',apple?'Meta+I':'Control+I');$('search').setAttribute('aria-label','Open global search ('+shortcutLabel('search')+')');$('modifier-symbol').textContent=apple?'⌘':'Ctrl';$('modifier-symbol').classList.toggle('windows',!apple);document.querySelectorAll('[data-profile]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.profile===profile)));$('profile-note').textContent=(profile==='auto'?'Auto-detected: ':'Previewing: ')+(apple?'macOS':'Windows')+' · '+shortcutLabel('search');try{localStorage.setItem('orca-keyboard-profile',profile)}catch(e){}}
+applyProfile(profile);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-profile]');if(b){applyProfile(b.dataset.profile);if(active==='settings')renderDrawer()}});
+const items=[{id:'network',label:'Internet',icon:'wifi'},{id:'server',label:'Local server',icon:'server'},{id:'printer',label:'Receipt printer',icon:'printer'},{id:'settings',label:'System settings',icon:'settings'}];
+function data(id){switch(id){case 'network':return {state:online?'Connected':'No internet',detail:online?'Latency: 12 ms · Demo':'Offline mode available',sub:online?'Internet connection available':'Local operations can continue in this demo',rows:[['Connection',online?'Online':'Offline'],['Latency',online?'12 ms':'Unavailable'],['Network','ORCA-DEMO'],['Local IP','192.168.1.24']]};case 'server':return {state:'Operational',detail:'Local database available · 3 ms',sub:online?'Sync: Up to date':'Sync paused · 3 pending transactions',rows:[['Service','Running'],['Database','Connected'],['Response time','3 ms']]};case 'printer':return {state:'Ready',detail:'Receipt printer connected',sub:'Pending jobs: 0',rows:[['Printer','Receipt 01'],['Connection','Local network'],['Queue','0 jobs']]};default:return {state:'ORCA v1.0',detail:'System preferences',sub:'Local-first POS · Prototype',rows:[['Outlet','TWG Gardens'],['Version','1.0 Prototype'],['Detected platform',detectedApple?'macOS / Apple':'Windows / other'],['Keyboard profile',apple?'macOS':'Windows']]}}}
+function renderStatus(){let time=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});$('statusbar').innerHTML=items.map((item,i)=>{const d=data(item.id);return `${item.id==='settings'?'<div class="separator"></div>':''}<div class="status-item"><button class="btn icon-button" data-variant="ghost" data-size="icon-md" data-setting="${item.id}" aria-label="${item.label}: ${d.state}. Open settings" aria-expanded="${active===item.id}">${item.id==='network'?'<span class="pulse" aria-hidden="true"></span>':icon(item.icon)+(item.id==='server'&&!online?'<span class="server-alert" aria-hidden="true"></span>':'')}</button><div class="tip" role="tooltip"><div class="tip-title">${item.label}</div><div class="tip-state ${item.id==='network'?'signal-label':''}">${d.state}</div><p>${d.detail}</p><p>${d.sub}</p><div class="tip-footer">Click to open settings</div></div></div>`}).join('')+`<div class="clock" id="clock">${time}</div>`;document.querySelectorAll('[data-setting]').forEach(b=>b.addEventListener('click',()=>{b.parentElement.classList.add('suppress');openDrawer(b.dataset.setting)}));document.querySelectorAll('.status-item').forEach(el=>el.addEventListener('mouseleave',()=>el.classList.remove('suppress')))}
+function setNetwork(v){if(!v){clearTimeout(syncTimer);syncBusy=false}online=v;document.body.classList.toggle('offline',!v);if(v)syncTime=new Date().toLocaleTimeString('en-GB');else if(syncTime==='Just now')syncTime=new Date().toLocaleTimeString('en-GB');$('network-toggle').setAttribute('aria-checked',v);$('demo-label').textContent=v?'Online':'No internet';renderStatus();if(active&&(deviceMode==='mac'||currentPage==='settings'))renderDrawer()}
+function renderDrawer(){const item=items.find(i=>i.id===active);if(!item)return;const d=data(active);$('drawer-title').textContent=item.label;$('drawer-body').innerHTML=`<div class="drawer-status">${active==='network'?'<span class="pulse"></span>':icon(item.icon)}<div><strong ${active==='network'?'class="signal-label"':''}>${d.state}</strong><small>${d.detail}</small></div></div><div class="eyebrow">System information</div>${d.rows.map(r=>`<div class="setting-row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}${active==='network'?`<div class="setting-row"><div>Simulate internet<small>Test green and red pulse states</small></div><button id="drawer-toggle" class="switch" role="switch" aria-label="Simulated internet" aria-checked="${online}"></button></div>`:active==='settings'?'<div class="setting-row"><span>Appearance</span><button class="btn" data-variant="secondary" data-size="sm" id="drawer-theme">Toggle theme</button></div><div class="setting-row"><div>Keyboard profile<small>Override automatic detection</small></div><div class="profile-switch" role="group" aria-label="Keyboard profile"><button class="btn" data-variant="ghost" data-size="sm" data-profile="auto">Auto</button><button class="btn" data-variant="ghost" data-size="sm" data-profile="mac">macOS</button><button class="btn" data-variant="ghost" data-size="sm" data-profile="win">Windows</button></div></div>':active==='server'?`<div class="sync-section"><div class="eyebrow">Synchronisation</div><div class="setting-row"><span>Cloud sync</span><span class="${online?'':'sync-wait'}">${online?'Up to date':'Paused — no internet'}</span></div><div class="setting-row"><span>Pending transactions</span><span>${online?'0':'3'}</span></div><div class="setting-row"><span>Last successful sync</span><span>${syncTime}</span></div><div class="setting-row"><span>Manual sync</span><button class="btn" data-variant="default" data-size="sm" id="sync-now" aria-busy="${syncBusy}" ${online?'':'disabled'} ${syncBusy?'aria-disabled="true" aria-label="Synchronising"':''}><span class="loading-label">Sync now</span><span class="button-spinner center" aria-hidden="true"></span></button></div></div>`:''}<p class="note">Prototype only. This panel displays simulated diagnostic information, not your device’s real network or hardware.</p>`;document.querySelectorAll('[data-profile]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.profile===profile)));if($('drawer-toggle'))$('drawer-toggle').onclick=()=>setNetwork(!online);if($('drawer-theme'))$('drawer-theme').onclick=toggleTheme;if($('sync-now'))$('sync-now').onclick=()=>{if(!online||syncBusy)return;syncBusy=true;renderDrawer();syncTimer=setTimeout(()=>{syncBusy=false;if(online)syncTime=new Date().toLocaleTimeString('en-GB');renderStatus();if(active==='server')renderDrawer()},850)}}
+function closeSide(){
+ $('side').classList.remove('open');$('side').inert=true;$('menu').setAttribute('aria-expanded','false');
+ if(deviceMode==='ipad'||!active)$('overlay').classList.remove('open')
+}
+function setPage(page,section=active||'settings',writeHash=true){
+ if(deviceMode==='mac'){
+  if(page==='settings'){openDrawer(section);return}
+  closeDrawer();currentPage='home';return;
+ }
+ currentPage=page==='settings'?'settings':'home';
+ $('home-page').hidden=currentPage!=='home';$('settings-page').hidden=currentPage!=='settings';
+ $('home-link').toggleAttribute('data-active',currentPage==='home');$('home-link').setAttribute('aria-current',currentPage==='home'?'page':'false');
+ document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-current',b.dataset.page===currentPage?'page':'false'));
+ if(currentPage==='settings'){
+  active=items.some(item=>item.id===section)?section:'settings';
+  renderDrawer();
+  document.querySelectorAll('[data-system-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.systemTab===active)));
+ }else active=null;
+ renderStatus();
+ if(writeHash){const target=currentPage==='settings'?'#settings':'#home';if(location.hash!==target)location.hash=target}
+ window.scrollTo(0,0);
+}
+function openDrawer(id){
+ closeSearch();closeSide();
+ if(deviceMode==='ipad'){setPage('settings',id);return}
+ active=items.some(i=>i.id===id)?id:'settings';renderDrawer();
+ $('overlay').classList.add('open');$('drawer').classList.add('open');$('drawer').inert=false;
+ document.querySelectorAll('[data-setting]').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.setting===active)));
+ $('mac-drawer-close').focus({preventScroll:true});
+}
+function closeDrawer(){
+ if(deviceMode==='ipad'){if(currentPage==='settings')setPage('home');return}
+ active=null;$('drawer').classList.remove('open');$('drawer').inert=true;
+ $('overlay').classList.remove('open');
+ document.querySelectorAll('[data-setting]').forEach(b=>b.setAttribute('aria-expanded','false'));
+}
+function showPOS(){
+ if(deviceMode==='mac')return;
+ if(currentPage!=='settings')setPage('settings','settings');$('pos-test').open=true;
+}
+function scrollPOS(){
+ if(deviceMode==='mac')window.scrollTo(0,0);else $('pos-test').scrollIntoView({block:'start'});
+}
+function setOrderOpen(v){$('pos-test').classList.toggle('order-open',v);$('mac-page').classList.toggle('order-open',v)}
+function renderNavigation(){
+ if(deviceMode==='mac'){
+  $('side').innerHTML=items.map(i=>`<button class="btn" data-variant="ghost" data-size="md" data-nav="${i.id}">${icon(i.icon)}${i.label}</button>`).join('');
+  document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>openDrawer(b.dataset.nav))
+ }else{
+  $('side').innerHTML='<button class="btn" data-variant="ghost" data-size="md" data-page="home">'+icon('menu')+'Main screen</button><button class="btn" data-variant="ghost" data-size="md" data-page="settings">'+icon('settings')+'Settings</button>';
+  document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{closeSide();setPage(b.dataset.page)})
+ }
+}
+const moveControls=[...$('settings-page').children].filter(el=>el.matches('.demo,.keyboard-preview,.keycap-reference:not(.pos-test),.button-library,.note'));
+const themeButton=$('theme');
+const drawerPanel=$('drawer');
+const posBody=$('pos-body');
+const detectedTablet=/iPad/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function setDevice(mode,persist=true){
+ if(mode!=='mac'&&mode!=='ipad')return;
+ document.documentElement.classList.add('device-switching');
+ closeSearch();closeSide();
+ commandBody.style.maxHeight='';results.style.maxHeight='';commandBody.style.height='';
+ if(deviceMode==='mac')closeDrawer();
+ deviceMode=mode;document.documentElement.dataset.device=mode;
+ document.querySelectorAll('[data-device-option]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.deviceOption===mode)));
+ active=null;currentPage='home';
+ drawerPanel.classList.remove('open');
+ if(mode==='mac'){
+  $('settings-page').hidden=true;$('home-page').hidden=true;$('mac-page').hidden=false;
+  $('mac-page').append(posBody,...moveControls);
+  $('pos-heading').append(themeButton);
+  drawerPanel.className='drawer';drawerPanel.inert=true;drawerPanel.hidden=false;
+  $('mac-drawer-close').hidden=false;$('overlay').after(drawerPanel);
+  $('search').querySelector('span').textContent='Search anything...';
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+ }else{
+  $('mac-page').hidden=true;$('home-page').hidden=false;
+  $('pos-test').append(posBody);$('settings-page').insertBefore(drawerPanel,$('pos-test'));
+  moveControls.forEach(el=>$('settings-page').insertBefore(el,$('pos-test')));
+  $('settings-page').querySelector('.settings-actions').prepend(themeButton);
+  drawerPanel.className='surface settings-panel';drawerPanel.inert=false;drawerPanel.hidden=false;$('mac-drawer-close').hidden=true;
+  $('search').querySelector('span').textContent='Search';
+  setPage('home','settings',false);
+ }
+ renderNavigation();renderStatus();renderShortcutHints();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('device-switching')));
+ try{if(persist)localStorage.setItem('orca-device-mode',mode)}catch(e){}
+ window.scrollTo(0,0);
+}
+$('menu').onclick=()=>{
+ if($('side').classList.contains('open'))return closeSide();
+ if(deviceMode==='mac')closeDrawer();
+ $('side').classList.add('open');$('side').inert=false;$('menu').setAttribute('aria-expanded','true');$('overlay').classList.add('open')
+};
+$('settings-tabs').innerHTML=items.map(i=>`<button class="btn" data-variant="ghost" data-system-tab="${i.id}" aria-pressed="false">${i.id==='network'?'<span class="pulse" aria-hidden="true"></span>':icon(i.icon)}<span>${i.label}</span></button>`).join('');
+document.querySelectorAll('[data-system-tab]').forEach(b=>b.onclick=()=>setPage('settings',b.dataset.systemTab));
+document.querySelectorAll('[data-device-option]').forEach(b=>b.onclick=()=>{if(b.dataset.deviceOption!==deviceMode)setDevice(b.dataset.deviceOption)});
+$('home-link').onclick=()=>{closeSide();setPage('home')};$('close').onclick=()=>setPage('home');$('mac-drawer-close').onclick=closeDrawer;
+$('overlay').onclick=()=>{if(deviceMode==='mac')closeDrawer();closeSide()};
+$('network-toggle').onclick=()=>setNetwork(!online);
+$('reset').setAttribute('aria-haspopup','dialog');$('reset').onclick=()=>$('reset-dialog').showModal();
+$('reset-cancel').onclick=()=>$('reset-dialog').close();
+$('reset-confirm').onclick=()=>{clearTimeout(syncTimer);syncBusy=false;$('reset-dialog').close();setNetwork(true);if(deviceMode==='mac')closeDrawer();closeSide();setTheme('dark');applyProfile('auto');tableStates=initialTables();resetOrders();setMode('Floor');if(deviceMode==='ipad')setPage('settings','settings')};
+document.querySelectorAll('[data-example]').forEach(b=>b.onclick=()=>{$('button-feedback').textContent=b.dataset.example+' button pressed · Preview only.'});
+$('floor-link').onclick=e=>{e.preventDefault();showPOS();$('floor-title').scrollIntoView({block:'center'})};
+window.addEventListener('hashchange',()=>{if(deviceMode!=='ipad')return;const page=location.hash==='#settings'?'settings':'home';if(page!==currentPage){closeSearch();closeSide();setPage(page,'settings',false)}});
+function setTheme(t){document.documentElement.dataset.theme=t;$('theme').innerHTML=icon(t==='dark'?'sun':'moon');$('theme').setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');document.querySelector('meta[name=theme-color]').content=t==='dark'?'#101011':'#f7f7f8'}function toggleTheme(){setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')}$('theme').onclick=toggleTheme;
+const states=['Available','Ordered','Printed'];
+function initialTables(){return {Floor:Array.from({length:12},(_,i)=>[1,8].includes(i)?1:[4].includes(i)?2:0)}}let tableStates=initialTables();
+// Demo catalogue: replace this array with validated catalogue data. Prices are integer sen.
+const catalogue=[{code:'DEMO-A1001',name:'Tea Strainer',price:8500,stock:12},{code:'DEMO-A1002',name:'Tea Scoop',price:4500,stock:18},{code:'DEMO-A1003',name:'Porcelain Teapot',price:28000,stock:5},{code:'DEMO-A1004',name:'Tea Cup',price:12000,stock:16},{code:'DEMO-A1005',name:'Tea Tin',price:6500,stock:24},{code:'DEMO-A1006',name:'Tea Timer',price:9500,stock:8},{code:'DEMO-A1007',name:'Tea Tray',price:18000,stock:0},{code:'DEMO-A1008',name:'Tea Filter',price:3500,stock:20}];
+const detailTeaSamples=[{code:'T3005',name:'French Earl Grey',imageUrl:'https://media.twgtea.com/images/default-source/product-images/teabags/4-5-2000x2500/packtb2003_01.tmb-twg_rs1280.webp?sfvrsn=16000c4e_2',type:'Black tea',notes:'Bergamot / Floral',price:'38.00',stock:[240,120,0],desc:'A sample description of a fragrant black tea with citrus and floral notes. The production version will display the official catalogue text.',temp:'95°C',time:'3–4 min'}, {code:'T3006',name:'Earl Grey — alternative A',type:'Black tea',notes:'Citrus / Bergamot',price:'36.00',stock:[180,70,100],desc:'Illustrative alternative product for testing navigation between related tea codes.',temp:'95°C',time:'3–4 min'}, {code:'T3007',name:'Earl Grey — alternative B',type:'Black tea',notes:'Citrus / Floral',price:'42.00',stock:[90,0,150],desc:'Illustrative alternative product with a citrus and floral profile.',temp:'95°C',time:'3–4 min'}, {code:'T3008',name:'Earl Grey — alternative C',type:'Black tea',notes:'Bergamot / Sweet',price:'39.00',stock:[0,210,60],desc:'Illustrative alternative product with a sweet citrus profile.',temp:'95°C',time:'3–4 min'}];
+// Loose tea is sold in 50 g demo portions; use Gardens stock for this outlet.
+for(const p of detailTeaSamples)catalogue.push({...p,price:Math.round(Number(p.price)*100),outletStock:p.stock,stock:Math.floor(p.stock[1]/50),unit:'50 g',kind:'tea'});
+const productByCode=new Map(catalogue.map(p=>[p.code,p]));const money=n=>'RM '+(n/100).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+const slotName=i=>'TA'+String(i+1).padStart(2,'0');let slots=[],activeSlot=null,completedOrders=[],orderSequence=0,productMatches=[],productIndex=0,productNavigated=false,detailProduct=null,noticeTimer=0;
+function newOrder(){return {id:'DEMO-'+String(++orderSequence).padStart(4,'0'),lines:new Map()}}
+function resetOrders(){activeSlot=null;completedOrders=[];orderSequence=0;slots=Array(4).fill(null);slots[0]=newOrder();slots[0].lines.set(catalogue[2].code,1);slots[1]=newOrder();slots[1].lines.set(catalogue[1].code,2);$('order-view').hidden=true;setOrderOpen(false);$('global-notice').hidden=true;clearTimeout(noticeTimer)}
+resetOrders();
+function currentOrder(){return activeSlot===null?null:slots[activeSlot]}
+function totalItems(order){return [...order.lines.values()].reduce((a,b)=>a+b,0)}
+function totalPrice(order){return [...order.lines].reduce((sum,[code,qty])=>sum+productByCode.get(code).price*qty,0)}
+function availableStock(p){return p.stock-[...slots.filter(Boolean),...completedOrders].reduce((sum,o)=>sum+(o.lines.get(p.code)||0),0)}
+function notice(message){clearTimeout(noticeTimer);$('global-notice').textContent=message;$('global-notice').hidden=false;noticeTimer=setTimeout(()=>{$('global-notice').hidden=true},3200)}
+function setMode(m){if(currentOrder()&&!currentOrder().lines.size)slots[activeSlot]=null;activeSlot=null;mode=m;$('order-view').hidden=true;setOrderOpen(false);$('pos-title').textContent=m;$('floor-title').textContent=m==='Floor'?'Table overview':'Takeaway counter';document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('active',b.dataset.mode===m);b.setAttribute('aria-pressed',String(b.dataset.mode===m))});document.querySelector('.floor-hint').textContent=m==='Floor'?'Click a table to cycle its demo state.':'Click a slot to open an order.';const list=m==='Floor'?tableStates.Floor:slots.map(o=>o?1:0);$('floor').innerHTML=list.map((state,i)=>`<button class="table ${states[state].toLowerCase()}" data-index="${i}" aria-label="${m==='Floor'?'Table '+(i+1):slotName(i)}: ${states[state]}"><strong>${m==='Floor'?'T'+String(i+1).padStart(2,'0'):slotName(i)}</strong><span>${m==='Takeaway'&&slots[i]?totalItems(slots[i])+(totalItems(slots[i])===1?' item · Open':' items · Open'):states[state]}</span></button>`).join('');document.querySelectorAll('.table').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.index);if(m==='Takeaway'){openOrder(i);return}const next=(tableStates.Floor[i]+1)%states.length;tableStates.Floor[i]=next;b.classList.remove('available','ordered','printed');b.classList.add(states[next].toLowerCase());b.querySelector('span').textContent=states[next];b.setAttribute('aria-label',`Table ${i+1}: ${states[next]}. Click to change status.`)})}document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+function openOrder(index){if(index<0||index>=slots.length)return;showPOS();if(!slots[index])slots[index]=newOrder();activeSlot=index;mode='Takeaway';$('pos-title').textContent=slotName(index);setOrderOpen(true);$('order-view').hidden=false;$('order-title').textContent=slotName(index);$('order-id').textContent=slots[index].id;$('product-query').value='';$('order-message').textContent='';renderBasket();renderProducts();scrollPOS();$('product-query').focus({preventScroll:true})}
+function addProduct(p,fromGlobal=false){if(!p)return false;if(fromGlobal)showPOS();if(availableStock(p)<=0){const msg=p.name+' is out of stock.';if(fromGlobal)notice(msg);else $('order-message').textContent=msg;return false}let order=currentOrder();if(!order){const index=slots.findIndex(o=>o===null);if(index<0){notice('All takeaway slots are occupied. Complete an order before creating another.');return false}openOrder(index);order=currentOrder()}order.lines.set(p.code,(order.lines.get(p.code)||0)+1);$('product-query').value='';renderBasket();renderProducts();$('order-message').textContent='Added '+p.name+' to '+slotName(activeSlot)+'.';$('product-query').focus({preventScroll:true});return true}
+function renderBasket(){const order=currentOrder();if(!order)return;$('basket-count').textContent=totalItems(order)+(totalItems(order)===1?' item':' items');$('basket-total').textContent=money(totalPrice(order));$('complete-order').disabled=order.lines.size===0;const list=$('basket-lines');list.replaceChildren();if(!order.lines.size){list.innerHTML='<p class="empty-order">No items yet. Search a product to begin.</p>';return}for(const [code,qty] of order.lines){const p=productByCode.get(code),line=document.createElement('div');line.className='basket-line';line.innerHTML=`<div class="line-info"><strong>${p.name}</strong><small>${p.code} · ${money(p.price)}${p.unit?' / '+p.unit:''}</small></div><div class="quantity"><button class="btn" data-variant="outline" data-size="xs" aria-label="Remove one ${p.name}">−</button><span>${qty}</span><button class="btn" data-variant="outline" data-size="xs" aria-label="Add one ${p.name}">+</button></div><span class="line-amount">${money(qty*p.price)}</span>`;const [minus,plus]=line.querySelectorAll('button');minus.onclick=()=>{qty===1?order.lines.delete(code):order.lines.set(code,qty-1);renderBasket();renderProducts()};plus.disabled=availableStock(p)<=0;plus.onclick=()=>{if(availableStock(p)>0){order.lines.set(code,qty+1);renderBasket();renderProducts()}};list.append(line)}}
+function productScore(p,q){const code=p.code.toLowerCase(),name=p.name.toLowerCase();if(code===q||code.replace('demo-','')===q)return 0;if(code.includes(q)||name.startsWith(q))return 1;if(q.split(/\s+/).every(t=>(code+' '+name).includes(t)))return 2;return 99}
+function renderProducts(){const q=$('product-query').value.trim().toLowerCase();productMatches=catalogue.map(p=>({p,s:q?productScore(p,q):0})).filter(x=>x.s<99).sort((a,b)=>a.s-b.s).map(x=>x.p);productIndex=0;productNavigated=false;const list=$('product-results');list.replaceChildren();if(!productMatches.length)list.innerHTML='<p class="empty-order">No matching products.</p>';productMatches.forEach((p,i)=>{const b=document.createElement('button');b.className='product-row';b.type='button';b.id='product-option-'+i;b.setAttribute('role','option');b.tabIndex=-1;b.innerHTML=`<span class="product-name"><strong>${p.name}</strong><small>${p.code} · ${availableStock(p)>0?availableStock(p)+(p.unit?' × '+p.unit:'')+' in stock':'Out of stock'}</small></span><span class="price">${money(p.price)}${p.unit?' / '+p.unit:''}</span><kbd class="enter" data-shortcut="enter"></kbd>`;b.onpointermove=()=>{if(productIndex!==i){productIndex=i;highlightProducts(false)}};b.onmousedown=e=>e.preventDefault();b.onclick=()=>addProduct(p);list.append(b)});renderShortcutHints(list);list.scrollTop=0;highlightProducts(false)}
+function highlightProducts(scroll=true){$('product-results').querySelectorAll('.product-row').forEach((el,i)=>{el.classList.toggle('selected',i===productIndex);el.setAttribute('aria-selected',String(i===productIndex))});const el=$('product-option-'+productIndex);if(el){$('product-query').setAttribute('aria-activedescendant',el.id);if(scroll)el.scrollIntoView({block:'nearest'})}else $('product-query').removeAttribute('aria-activedescendant')}
+$('product-query').addEventListener('input',renderProducts);$('product-search').addEventListener('click',()=>$('product-query').focus());$('product-query').addEventListener('keydown',e=>{if(e.isComposing||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(productMatches.length){productNavigated=true;productIndex=(productIndex+(e.key==='ArrowDown'?1:-1)+productMatches.length)%productMatches.length;highlightProducts()}}else if(e.key==='Enter'){e.preventDefault();if(!e.repeat&&($('product-query').value.trim()||productNavigated))addProduct(productMatches[productIndex]);}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();$('product-query').value='';renderProducts()}});
+function backToTakeaway(){const order=currentOrder();if(order&&!order.lines.size)slots[activeSlot]=null;setMode('Takeaway')}$('order-back').onclick=backToTakeaway;$('park-order').onclick=backToTakeaway;
+$('complete-order').onclick=()=>{const order=currentOrder();if(!order||!order.lines.size)return;$('complete-description').textContent=slotName(activeSlot)+' · '+money(totalPrice(order))+' · Simulated completion only. This releases the takeaway slot.';$('complete-dialog').showModal()};$('complete-cancel').onclick=()=>$('complete-dialog').close();$('complete-confirm').onclick=()=>{const order=currentOrder();if(!order)return;const slot=slotName(activeSlot);completedOrders.push(order);slots[activeSlot]=null;$('complete-dialog').close();setMode('Takeaway');notice(slot+' completed. Slot available again.')};
+const pdDialog=$('product-detail'),pdZone=$('pd-image-zone'),pdLoad=$('pd-load'),pdCache=new Map();let pdSequence=0,pdAutoTimer=0;
+function pdRows(id,items){$(id).replaceChildren(...items.map(([key,value])=>{const row=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=value;row.append(dt,dd);return row}))}
+const pdDisclosure=$('pd-disclosure'),pdDisclosureInner=pdDisclosure.firstElementChild;let pdActiveFold=null,pdHeightAnimation=null,pdContentAnimation=null;
+function pdSetDisclosure(next,immediate=false){
+ const from=pdDisclosure.getBoundingClientRect().height;
+ const previous=pdActiveFold;
+ if(pdHeightAnimation){pdHeightAnimation.cancel();pdHeightAnimation=null}
+ if(pdContentAnimation){pdContentAnimation.cancel();pdContentAnimation=null}
+ pdDisclosure.style.height=from+'px';pdActiveFold=next;
+ pdDialog.querySelectorAll('.toggle').forEach(b=>{const open=b.getAttribute('aria-controls')===next;b.setAttribute('aria-expanded',String(open));b.parentElement.classList.toggle('open',open);b.querySelector('.sign').textContent=open?'−':'+'});
+ const folds=[...pdDisclosure.querySelectorAll('.fold')];
+ folds.forEach(f=>{f.inert=f.id!==next;f.hidden=f.id!==(next||previous)});
+ const to=next?pdDisclosureInner.getBoundingClientRect().height:0;
+ const finish=()=>{pdDisclosure.style.height=next?'auto':'0px';folds.forEach(f=>{f.hidden=f.id!==next});pdHeightAnimation=null};
+ if(immediate||matchMedia('(prefers-reduced-motion: reduce)').matches||!pdDialog.open){finish();return}
+ const duration=360,easing='cubic-bezier(.22,.8,.25,1)';
+ const animation=pdDisclosure.animate([{height:from+'px'},{height:to+'px'}],{duration,easing,fill:'forwards'});pdHeightAnimation=animation;
+ animation.onfinish=()=>{if(pdHeightAnimation!==animation)return;finish();animation.cancel()};
+ const content=next?$(next):previous?$(previous):null;
+ if(content){pdContentAnimation=content.animate(next?[{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}]:[{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-3px)'}],{duration:next?280:210,easing:'ease-out'});}
+}
+function pdResetImage(){clearTimeout(pdAutoTimer);pdAutoTimer=0;pdSequence++;pdZone.querySelectorAll('.product-image').forEach(el=>el.remove());pdLoad.hidden=false;pdLoad.removeAttribute('aria-busy');pdLoad.querySelector('.load-label').textContent=''}
+function pdStock(p){return p.kind==='tea'?Math.max(0,p.outletStock[1]-(p.stock-availableStock(p))*50):availableStock(p)}
+function pdStockText(p,n){return n>0?n+(p.kind==='tea'?' g':' units'):'Out of stock'}
+function pdOutletGrid(p){
+ const tea=p.kind==='tea';const entries=[['118M','118M',null],['TRX','TRX',tea?p.outletStock[2]:null],['GPM','GPM',null],['KLIA','KLIA',null],['GRDNS','The Gardens',pdStock(p)],['PAVI','Pavilion KL',tea?p.outletStock[0]:null]];
+ $('pd-stock-rows').replaceChildren(...entries.map(([code,name,qty])=>{
+ const cell=document.createElement('div'),label=document.createElement('dt'),value=document.createElement('dd');label.textContent=code;cell.title=name+(code==='GRDNS'?' · Current outlet':'');
+ if(code==='GRDNS')cell.classList.add('stock-current');
+ if(qty==null){cell.classList.add('stock-unknown');value.textContent='—';value.setAttribute('aria-label','No stock data');}else{if(qty===0)cell.classList.add('stock-empty');value.textContent=qty.toLocaleString('en-MY');const unit=document.createElement('small');unit.textContent=tea?'g':'units';value.append(unit);value.setAttribute('aria-label',qty+' '+(tea?'grams':'units'));}
+ cell.append(label,value);return cell;
+ }));
+}
+
+function showProduct(p){if(!p)return;detailProduct=p;pdResetImage();pdSetDisclosure(null,true);$('pd-code').textContent=p.code;$('detail-title').textContent=p.name;$('pd-price').replaceChildren(document.createTextNode(money(p.price)+' '));if(p.unit){const unit=document.createElement('small');unit.textContent='/ '+p.unit;$('pd-price').append(unit)}
+const isTea=p.kind==='tea';pdRows('pd-specs',isTea?[['Tea type',p.type],['Flavour notes',p.notes]]:[['Category','Tea accessory']]);pdOutletGrid(p);
+$('pd-desc-text').textContent=p.desc||'No description available in the sample catalogue.';$('pd-brew-section').hidden=!isTea;pdRows('pd-brew-rows',isTea?[['Water temperature',p.temp],['Infusion time',p.time]]:[]);if(isTea)pdSetDisclosure('pd-brewing',true);
+const alternatives=isTea?catalogue.filter(a=>a.kind==='tea'&&a!==p):[];$('pd-alternatives').hidden=!alternatives.length;
+const choices=alternatives.slice(0,3);
+$('pd-pills').replaceChildren(...choices.map((a,i)=>{const b=document.createElement('button');b.type='button';b.className='btn code';b.dataset.variant='outline';b.dataset.teaCode=a.code;b.textContent=a.code;b.title=a.name;b.setAttribute('aria-label','Open '+a.name+' ('+a.code+')');b.onclick=()=>{if(a===detailProduct)return;showProduct(a);const next=$('pd-pills').children; (next[Math.min(i,next.length-1)]||$('detail-close')).focus({preventScroll:true})};return b}));
+if(!pdDialog.open){pdDialog.showModal();pdDialog.focus({preventScroll:true})}pdDialog.scrollTop=0;const scheduled=pdSequence;pdAutoTimer=setTimeout(()=>{if(pdDialog.open&&pdSequence===scheduled)pdRequestImage()},250);}
+function pdSampleImage(p){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 361 450"><rect width="361" height="450" fill="#d8d8d8"/><ellipse cx="180" cy="333" rx="79" ry="9" fill="#000" opacity=".09"/><rect x="106" y="106" width="149" height="220" fill="#252525"/><rect x="103" y="98" width="155" height="16" fill="#111"/><rect x="119" y="157" width="123" height="119" fill="#efefeb"/><text x="180.5" y="183" fill="#222" text-anchor="middle" font-family="Arial" font-size="13" letter-spacing="3">TEA</text><path d="M131 195H230M131 251H230" stroke="#444" stroke-width=".7"/><text x="180.5" y="221" text-anchor="middle" font-family="Arial" font-size="24" fill="#222">${p.code}</text><text x="180.5" y="241" text-anchor="middle" font-family="Arial" font-size="8" fill="#555">SAMPLE IMAGE</text></svg>`)}
+function pdRequestImage(){const p=detailProduct;if(!p||!pdDialog.open||!online||!navigator.onLine)return;clearTimeout(pdAutoTimer);pdAutoTimer=0;const token=++pdSequence;pdLoad.setAttribute('aria-busy','true');pdLoad.querySelector('.load-label').textContent='Loading…';const img=new Image();img.className='product-image';img.alt=p.imageUrl?'TWG product reference image':p.name+' sample illustration';img.decoding='async';img.fetchPriority='low';img.onload=async()=>{if(token!==pdSequence||!pdDialog.open)return;try{await img.decode()}catch(e){}if(token!==pdSequence||!pdDialog.open)return;pdLoad.removeAttribute('aria-busy');if(!online||!navigator.onLine){pdLoad.querySelector('.load-label').textContent='';return}pdCache.set(p.code,img.src);pdZone.append(img);pdLoad.hidden=true};img.onerror=()=>{if(token!==pdSequence||!pdDialog.open)return;pdLoad.removeAttribute('aria-busy');pdLoad.querySelector('.load-label').textContent=''};img.src=pdCache.get(p.code)||p.imageUrl||pdSampleImage(p)};
+pdDialog.querySelectorAll('.toggle').forEach(b=>b.onclick=()=>{const id=b.getAttribute('aria-controls');if(pdActiveFold===id&&detailProduct?.kind==='tea')return;pdSetDisclosure(pdActiveFold===id?null:id)});pdDialog.addEventListener('close',()=>{if(!pdDialog.open){pdResetImage();pdSetDisclosure(null,true)}});pdDialog.addEventListener('cancel',pdResetImage);$('detail-close').onclick=()=>pdDialog.close();pdDialog.addEventListener('click',e=>{if(e.target!==pdDialog)return;const r=pdDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)pdDialog.close()});
+const commandOverlay=$('commandOverlay'), query=$('query'), results=$('results'), empty=$('empty'), foot=$('foot'), commandBody=$('commandBody'), commandContent=$('commandContent');
+document.querySelector('.command-head .search-icon').innerHTML=icon('search');
+const commands=[...items.map(i=>({name:i.label,group:'Settings',keywords:i.id+(i.id==='network'?' wifi connection offline latency':i.id==='server'?' sync synchronisation synchronization database cloud pending transactions':''),icon:i.icon,run:()=>openDrawer(i.id)})),{name:'Main screen',group:'Pages',keywords:'home blank',icon:'menu',run:()=>setPage('home')},{name:'Floor',group:'Point of sale',keywords:'tables salon dine in',icon:'menu',run:()=>{showPOS();setMode('Floor');scrollPOS()}},{name:'Takeaway',group:'Point of sale',keywords:'counter order',icon:'menu',run:()=>{showPOS();setMode('Takeaway');scrollPOS()}},{name:'Toggle theme',group:'Action',keywords:'dark light appearance',icon:'moon',run:toggleTheme},{name:'Open sidebar',group:'Action',keywords:'navigation menu',icon:'menu',run:()=>$('menu').click()},{name:'Keyboard symbol reference',group:'Settings',keywords:'keycaps shortcuts command control arrow enter return escape profile',icon:'settings',run:()=>{if(deviceMode==='ipad')setPage('settings','settings');const ref=$('keyboard-reference');ref.open=true;ref.querySelector('summary').focus({preventScroll:true});ref.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}];
+commands.push(...catalogue.map(p=>({name:p.name,group:p.kind==='tea'?'Loose tea':'Accessory',keywords:p.code+' '+p.name,icon:'package',product:p,run:()=>showProduct(p)})));
+let searchActive=0,matches=[],previousFocus=null,isOpen=false,focusFrame=0;
+function score(c,q){if(c.product)return productScore(c.product,q);const name=c.name.toLowerCase();if(name===q)return 0;if(name.startsWith(q))return 1;if(name.includes(q))return 2;return q.split(/\s+/).every(t=>(name+' '+c.keywords.toLowerCase()).includes(t))?3:99}
+function highlight(scroll=true){results.querySelectorAll('.command-result').forEach((b,i)=>{b.classList.toggle('selected',i===searchActive);b.setAttribute('aria-selected',String(i===searchActive))});const el=$('option-'+searchActive);if(el){query.setAttribute('aria-activedescendant',el.id);if(scroll)el.scrollIntoView({block:'nearest'})}else query.removeAttribute('aria-activedescendant')}
+function renderSearch(animate=true){
+ const old=commandBody.getBoundingClientRect().height;
+ const q=query.value.trim().toLowerCase();searchActive=0;matches=q?commands.map(c=>({c,s:score(c,q)})).filter(x=>x.s<99).sort((a,b)=>a.s-b.s).map(x=>x.c):[];
+ empty.hidden=!!q;results.hidden=!q;foot.hidden=!q;const hasProducts=matches.some(c=>c.product);$('global-add-hint').hidden=!hasProducts;foot.classList.toggle('has-products',hasProducts);$('global-add-label').textContent=currentOrder()?'Add to '+slotName(activeSlot):'New order';query.setAttribute('aria-expanded',String(!!q));results.replaceChildren();
+ if(q&&!matches.length){const div=document.createElement('div');div.className='command-no-results';div.textContent='No results found.';results.append(div)}
+ matches.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='command-result';b.id='option-'+i;b.tabIndex=-1;b.setAttribute('role','option');b.innerHTML=icon(c.icon)+(c.product?`<span class="result-name">${c.name}</span><span class="product-code">${c.product.code}</span><span class="meta">${availableStock(c.product)}${c.product.unit?' × '+c.product.unit:''} in stock</span><kbd class="enter product-enter" data-shortcut="enter"></kbd><kbd class="add-key" data-shortcut="addOrder"></kbd>`:`<span>${c.name}</span><span class="meta">${c.group}</span><kbd class="enter" data-shortcut="enter">${shortcutLabel('enter')}</kbd>`);b.addEventListener('pointermove',()=>{if(searchActive!==i){searchActive=i;highlight(false)}});b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('click',()=>execute(c));results.append(b)});
+ renderShortcutHints(results);results.scrollTop=0;highlight(false);
+ if(deviceMode==='ipad'){sizeIpadSearch(animate,old);return}
+ const next=commandContent.offsetHeight;
+ commandBody.style.transition='none';commandBody.style.height=(animate?old:next)+'px';void commandBody.offsetHeight;commandBody.style.transition='';commandBody.style.height=next+'px';
+}
+// Native iPad input: focus synchronously inside the initiating user gesture.
+// The OS owns the keyboard; visualViewport tells us how much canvas remains.
+function focusQuery(){if(isOpen)query.focus({preventScroll:true})}
+const underlying=[document.querySelector('.navbar'),document.querySelector('main'),$('overlay')];
+let viewportFrame=0;
+function sizeIpadSearch(animate=false,old=commandBody.getBoundingClientRect().height){
+ if(deviceMode!=='ipad'||!isOpen)return;
+ const padding=getComputedStyle(commandOverlay);
+ const header=document.querySelector('.command-head').getBoundingClientRect().height;
+ const footer=foot.hidden?0:foot.getBoundingClientRect().height;
+ const available=Math.max(0,commandOverlay.clientHeight-parseFloat(padding.paddingTop)-parseFloat(padding.paddingBottom)-header-2);
+ commandBody.style.maxHeight=available+'px';
+ results.style.maxHeight=Math.max(0,Math.min(350,available-footer))+'px';
+ const next=Math.min(available,commandContent.offsetHeight);
+ commandBody.style.transition='none';
+ commandBody.style.height=Math.min(available,animate?old:next)+'px';
+ void commandBody.offsetHeight;
+ commandBody.style.transition='';commandBody.style.height=next+'px';
+}
+function updateViewport(){
+ if(deviceMode!=='ipad')return;
+ const vv=window.visualViewport;
+ commandOverlay.style.setProperty('--vv-height',(vv?vv.height:window.innerHeight)+'px');
+ commandOverlay.style.setProperty('--vv-width',(vv?vv.width:window.innerWidth)+'px');
+ commandOverlay.style.setProperty('--vv-top',(vv?vv.offsetTop:0)+'px');
+ commandOverlay.style.setProperty('--vv-left',(vv?vv.offsetLeft:0)+'px');sizeIpadSearch(false);
+}
+function queueViewport(){if(!isOpen||deviceMode!=='ipad')return;cancelAnimationFrame(viewportFrame);viewportFrame=requestAnimationFrame(updateViewport)}
+window.visualViewport?.addEventListener('resize',queueViewport,{passive:true});
+window.visualViewport?.addEventListener('scroll',queueViewport,{passive:true});
+window.addEventListener('orientationchange',queueViewport,{passive:true});
+function openSearch(){
+ if(isOpen){focusQuery();return}
+ previousFocus=document.activeElement;
+ if(deviceMode==='mac'&&active){closeDrawer();previousFocus=$('search')}
+ if($('side').classList.contains('open')){closeSide();previousFocus=$('search')}
+ isOpen=true;commandOverlay.inert=false;commandOverlay.classList.add('open');
+ commandOverlay.setAttribute('aria-hidden','false');document.documentElement.classList.add('spotlight-open');
+ underlying.forEach(el=>el.inert=true);
+ query.value='';renderSearch(false);updateViewport();commandOverlay.getBoundingClientRect();
+ // No timer/RAF: iPadOS Safari must see focus as part of the tap itself.
+ focusQuery();queueViewport();
+ if(deviceMode==='mac')focusFrame=requestAnimationFrame(()=>{if(isOpen&&document.activeElement!==query&&document.activeElement!==$('closeSearch'))focusQuery()});
+}
+function closeSearch(){
+ if(!isOpen)return;isOpen=false;cancelAnimationFrame(viewportFrame);cancelAnimationFrame(focusFrame);
+ query.blur();commandOverlay.classList.remove('open');
+ document.documentElement.classList.remove('spotlight-open');
+ underlying.forEach(el=>el.inert=false);
+ $('side').inert=!$('side').classList.contains('open');
+ commandOverlay.inert=true;commandOverlay.setAttribute('aria-hidden','true');
+ if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});
+}
+function execute(c){if(!c)return;closeSearch();c.run()}
+$('search').addEventListener('click',openSearch);$('closeSearch').addEventListener('click',closeSearch);query.addEventListener('input',()=>renderSearch(true));query.addEventListener('pointerdown',focusQuery);commandOverlay.addEventListener('click',e=>{if(e.target===commandOverlay)closeSearch()});
+window.addEventListener('resize',()=>{if(!isOpen)return;if(deviceMode==='mac')renderSearch(false);else queueViewport()},{passive:true});
+document.addEventListener('focusin',e=>{if(isOpen&&e.target!==document.body&&!commandOverlay.contains(e.target)&&(deviceMode==='mac'||!matchMedia('(pointer:coarse)').matches))focusQuery()});
+document.addEventListener('keydown',e=>{if($('reset-dialog').open||$('product-detail').open||$('complete-dialog').open)return;if(!e.isComposing&&!e.altKey&&!e.shiftKey&&(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()===shortcuts.search.key.toLowerCase()){e.preventDefault();isOpen?closeSearch():openSearch();return}if(!isOpen){if(currentOrder()&&!active&&!$('side').classList.contains('open')&&!e.isComposing&&!e.altKey&&!e.shiftKey&&(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='i'){e.preventDefault();$('product-query').focus({preventScroll:true});$('product-query').select();return}if(e.key==='Escape'){if($('side').classList.contains('open'))closeSide();else if(deviceMode==='mac'||currentPage==='settings')closeDrawer()}return}if(e.isComposing)return;if(e.key==='Escape'){e.preventDefault();closeSearch()}else if(e.key==='Tab'){e.preventDefault();(document.activeElement===query?$('closeSearch'):query).focus()}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(matches.length){searchActive=(searchActive+(e.key==='ArrowDown'?1:-1)+matches.length)%matches.length;highlight()}}else if(e.key==='Enter'&&document.activeElement===query){e.preventDefault();if(e.repeat)return;const selected=matches[searchActive];if(e.metaKey||e.ctrlKey){if(selected?.product){if(availableStock(selected.product)<=0){notice(selected.name+' is out of stock.');return}if(!currentOrder()&&!slots.some(o=>o===null)){notice('All takeaway slots are occupied.');return}closeSearch();addProduct(selected.product,true)}}else execute(selected)}});
+const loadingDemo=$('loading-demo');loadingDemo.addEventListener('click',()=>{if(loadingDemo.getAttribute('aria-busy')==='true')return;loadingDemo.setAttribute('aria-busy','true');loadingDemo.setAttribute('aria-disabled','true');loadingDemo.setAttribute('aria-label','Save changes');$('button-feedback').textContent='Saving…';setTimeout(()=>{loadingDemo.setAttribute('aria-busy','false');loadingDemo.removeAttribute('aria-disabled');loadingDemo.removeAttribute('aria-label');$('button-feedback').textContent='Changes saved (demo).'},2000)});
+window.ORCACommandSearch={open:openSearch,close:closeSearch};
+let initialDevice=detectedTablet?'ipad':'mac';try{const saved=localStorage.getItem('orca-device-mode');if(saved==='mac'||saved==='ipad')initialDevice=saved}catch(e){}
+setTheme('dark');setMode('Floor');setDevice(initialDevice,false);setInterval(()=>{if($('clock'))$('clock').textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})},1000);
+</script></body></html>
